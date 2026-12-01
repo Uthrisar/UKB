@@ -4,343 +4,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uthri × Zii | Private Chat</title>
+<title>Uthri × Zii ❤️</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#46265d,#100c20 65%);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+transition:.5s;
 }
 
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #080d18;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
+body.light{
+background:linear-gradient(135deg,#ffd6e7,#e5d9ff);
+color:#42243e;
 }
 
-.chat-container {
-    width: 100%;
-    max-width: 480px;
-    height: 90vh;
-    max-height: 850px;
-    background: #111a2b;
-    border: 1px solid #293750;
-    border-radius: 25px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 20px 80px #0009;
+#particles{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
 }
 
-.header {
-    padding: 20px;
-    background: linear-gradient(135deg,#172c48,#142035);
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    border-bottom: 1px solid #293750;
+.heart{
+position:absolute;
+bottom:-50px;
+animation:floatUp linear infinite;
+opacity:.6;
 }
 
-.avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(135deg,#9b5cff,#477bff);
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-    font-weight: bold;
+@keyframes floatUp{
+to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 
-.header-info {
-    flex: 1;
+.container{
+position:relative;
+z-index:1;
+width:min(92%,650px);
+margin:40px auto;
+text-align:center;
 }
 
-.header-info h2 {
-    font-size: 18px;
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.2);
+backdrop-filter:blur(18px);
+border-radius:28px;
+padding:30px 22px;
+box-shadow:0 25px 70px #0006;
+transform-style:preserve-3d;
+transition:transform .2s;
 }
 
-.header-info p {
-    font-size: 12px;
-    color: #66e6a5;
-    margin-top: 4px;
+h1{
+font-size:clamp(32px,8vw,55px);
+background:linear-gradient(90deg,#ff91c8,#fff,#c7a3ff);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+margin:15px 0;
 }
 
-.lock {
-    font-size: 21px;
+.subtitle{opacity:.8;margin-bottom:22px}
+
+.heart3d{
+font-size:85px;
+display:inline-block;
+filter:drop-shadow(0 15px 15px #ff408b66);
+animation:beat 1.2s infinite;
 }
 
-.participants {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px;
-    font-size: 11px;
-    color: #9eabc1;
-    background: #0d1625;
+@keyframes beat{
+0%,100%{transform:scale(1) rotateY(0)}
+50%{transform:scale(1.2) rotateY(20deg)}
 }
 
-.messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    background:
-        radial-gradient(circle at 20% 20%,#263c591c,transparent 35%),
-        #0d1523;
+.clock{
+margin:15px 0;
+font-size:14px;
+opacity:.8;
 }
 
-.date {
-    align-self: center;
-    font-size: 11px;
-    color: #94a4bc;
-    background: #1b2940;
-    padding: 6px 13px;
-    border-radius: 20px;
+.buttons{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:25px;
 }
 
-.message {
-    max-width: 82%;
-    padding: 11px 14px;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 1.5;
-    animation: appear .25s ease;
-    overflow-wrap: anywhere;
+button{
+border:none;
+border-radius:15px;
+padding:14px 10px;
+font-weight:600;
+font-size:14px;
+cursor:pointer;
+color:white;
+background:linear-gradient(135deg,#f04c9b,#8955e9);
+box-shadow:0 7px 0 #48265f,0 12px 20px #0003;
+transition:.2s;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+button:hover{
+transform:translateY(-4px) scale(1.03);
+filter:brightness(1.15);
 }
 
-.sent {
-    align-self: flex-end;
-    background: linear-gradient(135deg,#6950e8,#5145b9);
-    border-bottom-right-radius: 4px;
+button:active{
+transform:translateY(4px);
+box-shadow:0 2px 0 #48265f;
 }
 
-.received {
-    align-self: flex-start;
-    background: #202e43;
-    border-bottom-left-radius: 4px;
+.output{
+margin-top:25px;
+padding:20px;
+min-height:100px;
+border-radius:18px;
+background:#ffffff12;
+border:1px solid #ffffff22;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:17px;
+line-height:1.6;
 }
 
-.sender {
-    font-size: 11px;
-    color: #b9aaff;
-    margin-bottom: 4px;
-    font-weight: bold;
+.meter{
+height:12px;
+background:#ffffff25;
+border-radius:20px;
+margin-top:15px;
+overflow:hidden;
 }
 
-.time {
-    font-size: 9px;
-    color: #c0c4d8;
-    text-align: right;
-    margin-top: 5px;
+.meter div{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#ff65a7,#b77aff);
+transition:1s;
+border-radius:20px;
 }
 
-.typing {
-    color: #9baac0;
-    font-size: 12px;
-    padding: 0 15px 10px;
-    display: none;
+.small{
+font-size:12px;
+opacity:.65;
+margin-top:25px;
 }
 
-.input-area {
-    padding: 13px;
-    display: flex;
-    gap: 9px;
-    background: #152137;
-    border-top: 1px solid #293750;
-}
-
-.input-area input {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid #34445e;
-    outline: none;
-    background: #0c1627;
-    border-radius: 25px;
-    padding: 13px 16px;
-    color: white;
-    font-size: 14px;
-}
-
-.input-area input:focus {
-    border-color: #8667ff;
-}
-
-.send {
-    width: 46px;
-    height: 46px;
-    border: none;
-    border-radius: 50%;
-    background: linear-gradient(135deg,#8965ff,#4c68e9);
-    color: white;
-    font-size: 19px;
-    cursor: pointer;
-}
-
-.footer {
-    text-align: center;
-    background: #152137;
-    padding: 0 10px 12px;
-    font-size: 10px;
-    color: #7f91ac;
-}
-
-@media(max-width:500px) {
-    body { padding: 0; }
-    .chat-container {
-        height: 100dvh;
-        max-height: none;
-        border-radius: 0;
-        border: none;
-    }
+@media(max-width:450px){
+.container{margin:20px auto}
+.card{padding:25px 16px}
+.buttons{gap:10px}
+button{font-size:12px;padding:13px 5px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="chat-container">
+<div id="particles"></div>
 
-    <div class="header">
-        <div class="avatar">U×Z</div>
-        <div class="header-info">
-            <h2>Uthri × Zii</h2>
-            <p>● Private chatroom</p>
-        </div>
-        <div class="lock">🔒</div>
-    </div>
+<div class="container">
+<div class="card" id="card">
 
-    <div class="participants">
-        <span>Uthri · +91 8761824964</span>
-        <span>✦</span>
-        <span>Zii · +91 8753929138</span>
-    </div>
+<div class="heart3d">❤️</div>
 
-    <div class="messages" id="messages">
-        <div class="date">Today</div>
+<h1>Uthri × Zii</h1>
+<p class="subtitle">A little corner of happiness ✨</p>
 
-        <div class="message received">
-            <div class="sender">Zii 💜</div>
-            Hey Uthri! How are you? 😊
-            <div class="time">9:30 PM</div>
-        </div>
+<div class="clock" id="clock"></div>
 
-        <div class="message sent">
-            <div class="sender">Uthri</div>
-            I'm good! What about you? ❤️
-            <div class="time">9:31 PM ✓✓</div>
-        </div>
-    </div>
+<div class="output" id="output">
+Welcome! Every button has a little surprise waiting for you. 💗
+</div>
 
-    <div class="typing" id="typing">
-        Someone is typing...
-    </div>
+<div class="buttons">
+<button onclick="surprise()">🎁 Surprise</button>
+<button onclick="loveMeter()">💗 Love Meter</button>
+<button onclick="sorry()">🥺 100 Sorry</button>
+<button onclick="secret()">🔐 Secret Message</button>
+<button onclick="compliment()">🌸 Compliment</button>
+<button onclick="randomHeart()">💞 Send Hearts</button>
+<button onclick="changeTheme()">🌙 Change Theme</button>
+<button onclick="music()">🎵 Music On/Off</button>
+<button onclick="clearOutput()">🔄 Reset</button>
+<button onclick="celebrate()">🎉 Celebrate</button>
+</div>
 
-    <div class="input-area">
-        <input
-            type="text"
-            id="messageInput"
-            placeholder="Write a message..."
-            autocomplete="off"
-        >
-        <button class="send" onclick="sendMessage()">➤</button>
-    </div>
+<div class="meter"><div id="bar"></div></div>
 
-    <div class="footer">
-        Uthri × Zii · Made with ❤️
-    </div>
+<p class="small">Made with love · Uthri × Zii ❤️</p>
 
+</div>
 </div>
 
 <script>
-const messages = document.getElementById("messages");
-const input = document.getElementById("messageInput");
+const output=document.getElementById("output");
+let audioContext=null;
+let musicOn=false;
 
-let history = JSON.parse(
-    localStorage.getItem("uthri_zii_chat") || "[]"
-);
+const messages=[
+"You make ordinary moments feel special. ❤️",
+"Some people are simply unforgettable. 💗",
+"Your smile deserves its own sunshine. ☀️",
+"Life is a little sweeter with you around. 🌸",
+"Sending you a pocket full of happiness. 💌",
+"Never stop being your wonderful self. ✨"
+];
 
-function getTime() {
-    return new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+function show(text){
+output.textContent=text;
 }
 
-function addMessage(text, type, save = true) {
-    const div = document.createElement("div");
-    div.className = "message " + type;
-
-    const sender = document.createElement("div");
-    sender.className = "sender";
-    sender.textContent = type === "sent" ? "Uthri" : "Zii 💜";
-
-    const content = document.createElement("div");
-    content.textContent = text;
-
-    const time = document.createElement("div");
-    time.className = "time";
-    time.textContent = getTime() +
-        (type === "sent" ? " ✓✓" : "");
-
-    div.append(sender, content, time);
-    messages.appendChild(div);
-
-    messages.scrollTop = messages.scrollHeight;
-
-    if (save) {
-        history.push({
-            text,
-            type
-        });
-
-        localStorage.setItem(
-            "uthri_zii_chat",
-            JSON.stringify(history)
-        );
-    }
+function surprise(){
+show("🎁 Surprise! You just unlocked a little happiness. Keep smiling, Zii! ❤️");
 }
 
-function sendMessage() {
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    addMessage(text, "sent");
-    input.value = "";
-    input.focus();
+function loveMeter(){
+let n=Math.floor(Math.random()*11)+90;
+document.getElementById("bar").style.width=n+"%";
+show("💗 Happiness meter: "+n+"%! Just a playful number, because smiles are priceless.");
 }
 
-input.addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        sendMessage();
-    }
+let sorryCount=0;
+function sorry(){
+sorryCount++;
+if(sorryCount>100)sorryCount=1;
+show("🥺 Sorry × "+sorryCount+"\n\n".repeat(1)+"SORRY! ❤️");
+}
+
+function secret(){
+show("🔐 Secret message: You deserve all the happiness, peace and beautiful moments in the world. 💜");
+}
+
+function compliment(){
+show(messages[Math.floor(Math.random()*messages.length)]);
+}
+
+function randomHeart(){
+let emojis=["❤️","💗","💖","💕","💘","💞","💝"];
+show(emojis.sort(()=>Math.random()-.5).slice(0,5).join("   ")+"\n\nSending positive vibes! ✨");
+}
+
+function changeTheme(){
+document.body.classList.toggle("light");
+}
+
+function clearOutput(){
+show("Your little corner of happiness is ready again. 💗");
+document.getElementById("bar").style.width="0%";
+}
+
+function celebrate(){
+for(let i=0;i<35;i++){
+let el=document.createElement("div");
+el.textContent=["🎉","💗","✨","🌸","❤️"][Math.floor(Math.random()*5)];
+el.style.position="fixed";
+el.style.left=Math.random()*100+"vw";
+el.style.top="-30px";
+el.style.fontSize="25px";
+el.style.zIndex="10";
+el.style.pointerEvents="none";
+document.body.appendChild(el);
+let y=0;
+let timer=setInterval(()=>{
+y+=5;
+el.style.top=y+"px";
+el.style.transform="rotate("+y*2+"deg)";
+if(y>innerHeight){
+clearInterval(timer);
+el.remove();
+}
+},20);
+}
+show("🎉 A little celebration just for you!");
+}
+
+// Background floating hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.textContent=["❤️","💗","💕","✨"][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(5+Math.random()*7)+"s";
+document.getElementById("particles").appendChild(heart);
+setTimeout(()=>heart.remove(),12000);
+}
+setInterval(createHeart,450);
+
+// 3D mouse movement
+const card=document.getElementById("card");
+card.addEventListener("mousemove",e=>{
+if(innerWidth<600)return;
+const r=card.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5;
+const y=(e.clientY-r.top)/r.height-.5;
+card.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+});
+card.addEventListener("mouseleave",()=>{
+card.style.transform="perspective(1000px) rotateY(0) rotateX(0)";
 });
 
-// Restore saved messages
-history.forEach(message => {
-    addMessage(message.text, message.type, false);
+// Clock
+function updateClock(){
+document.getElementById("clock").textContent=
+new Date().toLocaleString("en-IN",{
+weekday:"long",hour:"2-digit",minute:"2-digit",second:"2-digit"
 });
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Browser-generated soft musical tones
+function music(){
+if(!audioContext){
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+}
+if(audioContext.state==="suspended")audioContext.resume();
+musicOn=!musicOn;
+if(!musicOn){
+show("🎵 Music paused.");
+return;
+}
+show("🎵 Playing a little melody...");
+let notes=[523,659,784,659,587,698,784,1046];
+notes.forEach((freq,i)=>{
+let osc=audioContext.createOscillator();
+let gain=audioContext.createGain();
+osc.type="sine";
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(0,audioContext.currentTime+i*.35);
+gain.gain.linearRampToValueAtTime(.07,audioContext.currentTime+i*.35+.04);
+gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.35+.3);
+osc.connect(gain);
+gain.connect(audioContext.destination);
+osc.start(audioContext.currentTime+i*.35);
+osc.stop(audioContext.currentTime+i*.35+.32);
+});
+setTimeout(()=>{musicOn=false;},notes.length*350);
+}
 </script>
-
 </body>
 </html>
