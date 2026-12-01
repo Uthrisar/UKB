@@ -1,736 +1,457 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS — Knowledge Lab</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root{
- --bg:#090c10;
- --surface:#10151c;
- --surface2:#151c25;
- --line:#242d38;
- --text:#e8edf3;
- --muted:#8592a2;
- --accent:#73e0d0;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:var(--bg);
- color:var(--text);
- font-family:Inter,sans-serif;
- min-height:100vh;
-}
-
-#bg{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:-1;
- background-image:
- linear-gradient(#ffffff06 1px,transparent 1px),
- linear-gradient(90deg,#ffffff06 1px,transparent 1px);
- background-size:48px 48px;
- mask-image:linear-gradient(to bottom,black,transparent 90%);
- animation:move 30s linear infinite;
-}
-
-@keyframes move{
- to{background-position:48px 48px}
-}
-
-header{
- height:68px;
- border-bottom:1px solid var(--line);
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 6%;
- position:sticky;
- top:0;
- z-index:5;
- background:#090c10ed;
- backdrop-filter:blur(15px);
-}
-
-.brand{
- font-size:17px;
- font-weight:800;
- letter-spacing:3px;
-}
-
-.brand span{color:var(--accent)}
-
-.status{
- color:var(--muted);
- font:11px 'DM Mono';
-}
-
-.status i{
- display:inline-block;
- width:7px;height:7px;
- background:var(--accent);
- border-radius:50%;
- margin-right:7px;
-}
-
-main{
- max-width:1200px;
- width:90%;
- margin:auto;
- padding:55px 0;
-}
-
-.hero{
- position:relative;
- padding:35px 0 50px;
- overflow:hidden;
-}
-
-.label{
- font:11px 'DM Mono';
- color:var(--accent);
- letter-spacing:2px;
-}
-
-h1{
- font-size:clamp(38px,7vw,68px);
- letter-spacing:-3px;
- margin:22px 0 15px;
- line-height:1.05;
-}
-
-h1 span{color:var(--accent)}
-
-.hero p{
- color:var(--muted);
- max-width:500px;
- line-height:1.8;
- font-size:14px;
-}
-
-.orbit{
- position:absolute;
- right:9%;
- top:25px;
- width:160px;
- height:160px;
- border:1px solid #73e0d044;
- border-radius:50%;
- animation:spin 18s linear infinite;
-}
-
-.orbit:before,.orbit:after{
- content:"";
- position:absolute;
- border:1px solid #73e0d044;
- border-radius:50%;
- inset:20px;
-}
-
-.orbit:after{
- inset:45px;
- background:#73e0d00d;
-}
-
-.orbit-dot{
- position:absolute;
- width:9px;height:9px;
- border-radius:50%;
- background:var(--accent);
- box-shadow:0 0 20px var(--accent);
- top:15px;left:75px;
-}
-
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.metrics{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
- margin-bottom:42px;
-}
-
-.metric{
- background:var(--surface);
- border:1px solid var(--line);
- padding:20px;
- border-radius:10px;
-}
-
-.metric strong{
- display:block;
- font-size:25px;
- color:var(--accent);
- margin-bottom:5px;
-}
-
-.metric small{
- color:var(--muted);
- font:10px 'DM Mono';
-}
-
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:30px 0 17px;
-}
-
-.section-head h2{
- font-size:15px;
- letter-spacing:1px;
-}
-
-.section-head span{
- font:10px 'DM Mono';
- color:var(--muted);
-}
-
-.searchbar{
- display:flex;
- gap:10px;
- margin-bottom:15px;
-}
-
-input,select{
- background:var(--surface);
- border:1px solid var(--line);
- color:var(--text);
- border-radius:7px;
- padding:13px;
- outline:none;
- font:12px 'DM Mono';
-}
-
-input:focus,select:focus{
- border-color:var(--accent);
-}
-
-#search{flex:1;min-width:0}
-
-.filters{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-bottom:20px;
-}
-
-.filter{
- background:transparent;
- border:1px solid var(--line);
- color:var(--muted);
- padding:9px 13px;
- border-radius:6px;
- cursor:pointer;
- font-size:11px;
-}
-
-.filter.active,.filter:hover{
- background:#73e0d015;
- color:var(--accent);
- border-color:var(--accent);
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
-}
-
-.formula{
- background:var(--surface);
- border:1px solid var(--line);
- border-radius:9px;
- padding:18px;
- position:relative;
- transition:.25s;
- animation:appear .4s ease both;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.formula:hover{
- transform:translateY(-4px);
- border-color:#73e0d077;
- box-shadow:0 12px 30px #0005;
-}
-
-.formula small{
- font:10px 'DM Mono';
- color:var(--accent);
-}
-
-.formula h3{
- font-size:13px;
- margin:12px 0;
-}
-
-.eq{
- font:13px 'DM Mono';
- color:#d5e8e5;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
-
-.formula p{
- font-size:11px;
- color:var(--muted);
- line-height:1.6;
- margin-top:10px;
-}
-
-.copy{
- position:absolute;
- top:12px;right:12px;
- border:1px solid var(--line);
- color:var(--muted);
- background:transparent;
- padding:5px 7px;
- font-size:10px;
- cursor:pointer;
- border-radius:5px;
-}
-
-.copy:hover{color:var(--accent)}
-
-.tools{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
-}
-
-.tool{
- background:var(--surface);
- border:1px solid var(--line);
- padding:22px;
- border-radius:10px;
-}
-
-.tool h3{
- font-size:13px;
- margin-bottom:17px;
-}
-
-.tool input{
- width:100%;
- margin-bottom:10px;
-}
-
-.action{
- background:var(--accent);
- color:#071411;
- border:none;
- padding:11px 16px;
- border-radius:6px;
- font-weight:700;
- font-size:11px;
- cursor:pointer;
- transition:.2s;
-}
-
-.action:hover{transform:translateY(-2px);filter:brightness(1.1)}
-
-.result{
- background:#73e0d00c;
- border:1px solid #73e0d033;
- border-radius:6px;
- padding:12px;
- margin-top:13px;
- color:var(--accent);
- font:12px 'DM Mono';
- overflow-wrap:anywhere;
- min-height:40px;
-}
-
-footer{
- border-top:1px solid var(--line);
- margin-top:50px;
- padding:25px 0;
- display:flex;
- justify-content:space-between;
- color:var(--muted);
- font:10px 'DM Mono';
-}
-
-@media(max-width:800px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .orbit{opacity:.3}
-}
-
-@media(max-width:550px){
- main{width:92%;padding-top:30px}
- .grid{grid-template-columns:1fr}
- .metrics{grid-template-columns:repeat(2,1fr)}
- .tools{grid-template-columns:1fr}
- .orbit{width:110px;height:110px;right:0;top:15px}
- .section-head span{display:none}
- header{padding:0 4%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Famous Formulas · 3D Pro Coder Vibes</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #05070a;
+      font-family: 'Segoe UI', 'Fira Code', 'Courier New', monospace;
+      color: #b0e0ff;
+    }
+    #info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      background: rgba(0, 20, 30, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 10px 22px;
+      border-radius: 40px;
+      border: 1px solid rgba(0, 255, 255, 0.35);
+      box-shadow: 0 0 30px rgba(0, 200, 255, 0.2);
+      font-weight: 400;
+      letter-spacing: 1px;
+      font-size: 14px;
+      color: #a0f0ff;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    #info i {
+      font-style: normal;
+      color: #00ffff;
+      font-weight: 600;
+    }
+    .stats {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 30px;
+      background: rgba(0, 15, 20, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 12px 28px;
+      border-radius: 40px;
+      border: 1px solid #00aaff40;
+      font-size: 13px;
+      color: #8ad0ff;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 40px #00aaff15;
+    }
+    .stats span {
+      color: #00ffff;
+      font-weight: 700;
+      text-shadow: 0 0 12px cyan;
+    }
+    .stats i {
+      font-style: normal;
+      margin-right: 8px;
+      opacity: 0.7;
+    }
+    .glow-text {
+      text-shadow: 0 0 10px #00e0ff, 0 0 30px #0077ff;
+    }
+  </style>
 </head>
-
 <body>
-<div id="bg"></div>
+  <div id="info">⚡ <i>FAMOUS FORMULAS</i> · ALGEBRA · STATISTICS · CALCULUS · PHYSICS · QUANT</div>
+  <div class="stats">
+    <div><i>∑</i> <span>3D</span> FORMULA FIELD</div>
+    <div><i>∇</i> <span>REALTIME</span> ROTATION</div>
+    <div><i>📈</i> <span>BLACK–SCHOLES</span> READY</div>
+  </div>
 
-<header>
- <div class="brand">NEXUS<span>.</span></div>
- <div class="status"><i></i>SYSTEM ONLINE</div>
-</header>
+  <!-- Three.js from CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
+    }
+  </script>
 
-<main>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
 
-<section class="hero">
- <div class="label">PERSONAL KNOWLEDGE ENVIRONMENT / 001</div>
- <h1>Explore.<br><span>Understand.</span><br>Engineer.</h1>
- <p>
- A personal mathematical and computational workspace.
- From abstract algebra to quantitative finance —
- everything begins with an equation.
- </p>
- <div class="orbit"><div class="orbit-dot"></div></div>
-</section>
+    // --- SETUP SCENE ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05070a);
+    
+    // subtle fog for depth
+    scene.fog = new THREE.FogExp2(0x05070a, 0.0025);
 
-<section class="metrics">
- <div class="metric"><strong id="count">0</strong><small>FORMULAS</small></div>
- <div class="metric"><strong>08</strong><small>DOMAINS</small></div>
- <div class="metric"><strong>∞</strong><small>IDEAS</small></div>
- <div class="metric"><strong id="time">--:--</strong><small>LOCAL TIME</small></div>
-</section>
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2, 18);
+    
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = false; // not needed
+    document.body.appendChild(renderer.domElement);
 
-<div class="section-head">
- <h2>01 — FORMULA LIBRARY</h2>
- <span>SEARCH / FILTER / COPY</span>
-</div>
+    // --- LIGHTS (for the subtle glow / pro vibe) ---
+    const ambient = new THREE.AmbientLight(0x404060);
+    scene.add(ambient);
 
-<div class="searchbar">
- <input id="search" placeholder="Search formulas, topics, equations...">
- <select id="sort">
-  <option value="default">Default</option>
-  <option value="az">A - Z</option>
- </select>
-</div>
+    const pointLight1 = new THREE.PointLight(0x0088ff, 1, 40);
+    pointLight1.position.set(10, 10, 10);
+    scene.add(pointLight1);
 
-<div class="filters" id="filters"></div>
-<div class="grid" id="grid"></div>
+    const pointLight2 = new THREE.PointLight(0x00ffaa, 0.6, 40);
+    pointLight2.position.set(-10, -5, 10);
+    scene.add(pointLight2);
 
-<div class="section-head">
- <h2>02 — CALCULATION TOOLS</h2>
- <span>INTERACTIVE WORKSPACE</span>
-</div>
+    const pointLight3 = new THREE.PointLight(0xaa00ff, 0.5, 40);
+    pointLight3.position.set(5, -10, 15);
+    scene.add(pointLight3);
 
-<div class="tools">
+    // --- CREATE A DYNAMIC GRID FLOOR (pro coder vibe) ---
+    const gridHelper = new THREE.GridHelper(60, 40, 0x00ffff, 0x004466);
+    gridHelper.position.y = -4;
+    gridHelper.material.opacity = 0.18;
+    gridHelper.material.transparent = true;
+    scene.add(gridHelper);
 
- <div class="tool">
-  <h3>Scientific Calculator</h3>
-  <input id="expression" placeholder="e.g. sqrt(144) + 5^2">
-  <button class="action" onclick="calculate()">CALCULATE</button>
-  <div class="result" id="calcResult">Awaiting expression...</div>
- </div>
+    // Additional rotating grid ring for flair
+    const gridRing = new THREE.GridHelper(30, 20, 0x00ccff, 0x002244);
+    gridRing.position.y = -3.8;
+    gridRing.material.opacity = 0.12;
+    gridRing.material.transparent = true;
+    gridRing.rotation.x = Math.PI / 2;
+    gridRing.rotation.z = 0.3;
+    scene.add(gridRing);
 
- <div class="tool">
-  <h3>Statistical Analysis</h3>
-  <input id="dataset" placeholder="e.g. 10,20,30,40,50">
-  <button class="action" onclick="stats()">ANALYZE</button>
-  <div class="result" id="statsResult">Awaiting dataset...</div>
- </div>
+    // --- CENTRAL FLOATING "CORE" ICOSAHEDRON for high-tech look ---
+    const coreGeo = new THREE.IcosahedronGeometry(1.6, 1);
+    const coreMat = new THREE.MeshPhongMaterial({
+      color: 0x00aaff,
+      emissive: 0x004466,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.3,
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    core.position.set(0, 0.5, 0);
+    scene.add(core);
 
- <div class="tool">
-  <h3>Compound Interest</h3>
-  <input id="amount" type="number" placeholder="Principal">
-  <input id="interest" type="number" placeholder="Annual rate (%)">
-  <input id="duration" type="number" placeholder="Years">
-  <button class="action" onclick="interestCalc()">COMPUTE</button>
-  <div class="result" id="interestResult">Awaiting parameters...</div>
- </div>
+    // Inner glow sphere
+    const glowGeo = new THREE.SphereGeometry(0.8, 32, 32);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0x00ffff,
+      transparent: true,
+      opacity: 0.08,
+      emissive: 0x00aaff,
+    });
+    const glowSphere = new THREE.Mesh(glowGeo, glowMat);
+    glowSphere.position.set(0, 0.5, 0);
+    scene.add(glowSphere);
 
- <div class="tool">
-  <h3>Quadratic Equation Solver</h3>
-  <input id="a" type="number" placeholder="Coefficient a">
-  <input id="b" type="number" placeholder="Coefficient b">
-  <input id="c" type="number" placeholder="Coefficient c">
-  <button class="action" onclick="quadratic()">SOLVE</button>
-  <div class="result" id="quadResult">ax² + bx + c = 0</div>
- </div>
+    // --- HELPER: create floating formula sprite ---
+    function createFormulaSprite(text, color = '#b0e0ff', size = 0.65) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const padding = 40;
+      const fontSize = 72;
+      
+      // measure text
+      ctx.font = `600 ${fontSize}px 'Segoe UI', 'Fira Code', 'Courier New', monospace`;
+      const metrics = ctx.measureText(text);
+      const textWidth = metrics.width;
+      
+      // set canvas size
+      canvas.width = Math.ceil(textWidth + padding * 2);
+      canvas.height = Math.ceil(fontSize * 1.5 + padding);
+      
+      // re-set font after resize
+      ctx.font = `600 ${fontSize}px 'Segoe UI', 'Fira Code', 'Courier New', monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // background transparent
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // glow effect
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 25;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+      
+      // main text
+      ctx.fillStyle = color;
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      
+      // second pass for extra glow
+      ctx.shadowBlur = 40;
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.5;
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      
+      // create texture and sprite
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+      
+      const material = new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        opacity: 0.95,
+      });
+      
+      const sprite = new THREE.Sprite(material);
+      
+      // scale relative to canvas aspect ratio
+      const aspect = canvas.width / canvas.height;
+      const baseScale = size * 2.8;
+      sprite.scale.set(baseScale * aspect, baseScale, 1);
+      
+      return sprite;
+    }
 
-</div>
+    // --- COLLECTION OF FAMOUS FORMULAS (long, hard, high-level) ---
+    const formulas = [
+      // Algebra & Number Theory
+      { text: 'x = (-b ± √(b² - 4ac)) / 2a', color: '#88ddff', size: 0.6 },
+      { text: 'e^{iπ} + 1 = 0', color: '#aaccff', size: 0.7 },
+      { text: 'ζ(s) = ∑_{n=1}^{∞} 1/n^s', color: '#ccddff', size: 0.6 },
+      { text: 'det(A - λI) = 0', color: '#99ccff', size: 0.6 },
+      
+      // Statistics
+      { text: 'σ² = (1/N) ∑_{i=1}^{N} (x_i - μ)²', color: '#88ffcc', size: 0.55 },
+      { text: 'f(x) = (1/σ√(2π)) e^{-½((x-μ)/σ)²}', color: '#66ffbb', size: 0.55 },
+      { text: 'P(A|B) = P(B|A) P(A) / P(B)', color: '#77ffaa', size: 0.6 },
+      
+      // Calculus & Analysis
+      { text: '∫_{a}^{b} f(x) dx = F(b) - F(a)', color: '#ffaa88', size: 0.65 },
+      { text: '∇ × E = -∂B/∂t', color: '#ffbb77', size: 0.65 },
+      { text: '∂²u/∂t² = c² ∇²u', color: '#ffcc88', size: 0.6 },
+      { text: 'f(x) = ∑_{n=0}^{∞} f^{(n)}(a)/n! (x-a)^n', color: '#ffaa99', size: 0.55 },
+      
+      // Physics (Advanced)
+      { text: 'iℏ ∂ψ/∂t = Ĥψ', color: '#dd88ff', size: 0.7 },
+      { text: 'R_{μν} - ½ R g_{μν} = (8πG/c⁴) T_{μν}', color: '#bb77ff', size: 0.55 },
+      { text: 'F = G (m₁ m₂) / r²', color: '#cc99ff', size: 0.6 },
+      { text: 'E = mc²', color: '#aa88ff', size: 0.8 },
+      
+      // Stock Market / Quant
+      { text: 'C = S₀ N(d₁) - K e^{-rT} N(d₂)', color: '#00ffcc', size: 0.6 },
+      { text: 'dS_t = μ S_t dt + σ S_t dW_t', color: '#00ddbb', size: 0.6 },
+      { text: 'VaR_α = μ + σ Φ^{-1}(1-α)', color: '#00ccaa', size: 0.55 },
+      { text: 'Sharpe = (E[R_p] - R_f) / σ_p', color: '#00ffaa', size: 0.55 },
+      
+      // Extra heavy hitters
+      { text: '∮_C F · dr = ∬_S (∇×F) · dS', color: '#88ddff', size: 0.6 },
+      { text: 'H = -∑ p_i log p_i', color: '#aaddff', size: 0.6 },
+      { text: '∂L/∂q = d/dt (∂L/∂\dot{q})', color: '#ffaa88', size: 0.6 },
+      { text: 'R_{ij} - ½R g_{ij} = κ T_{ij}', color: '#bb88ff', size: 0.6 },
+    ];
 
-<footer>
- <span>NEXUS. / KNOWLEDGE LAB</span>
- <span>BUILT FOR THINKERS.</span>
-</footer>
+    // --- DEPLOY FORMULAS IN 3D SPACE (beautiful arrangement) ---
+    const formulaGroup = new THREE.Group();
+    const total = formulas.length;
+    
+    // radial distribution with varying heights and radii for depth
+    formulas.forEach((item, index) => {
+      const sprite = createFormulaSprite(item.text, item.color, item.size);
+      
+      // spherical-ish distribution
+      const phi = (index / total) * Math.PI * 2 * 3; // 3 loops around
+      const radius = 6.5 + Math.sin(index * 1.7) * 2.5; // varying radius
+      const height = Math.cos(index * 2.3) * 5.5; // vertical spread
+      
+      const x = Math.cos(phi) * radius;
+      const z = Math.sin(phi) * radius;
+      const y = height + 1.5;
+      
+      sprite.position.set(x, y, z);
+      
+      // store original data for animation
+      sprite.userData = {
+        basePos: new THREE.Vector3(x, y, z),
+        speed: 0.002 + Math.random() * 0.003,
+        offset: Math.random() * Math.PI * 2,
+        floatAmp: 0.3 + Math.random() * 0.6,
+        rotateSpeed: 0.0005 + Math.random() * 0.001,
+      };
+      
+      // slight random rotation
+      sprite.material.rotation = Math.random() * Math.PI * 2;
+      
+      formulaGroup.add(sprite);
+    });
 
-</main>
+    scene.add(formulaGroup);
 
-<script>
-const data=[
-["ALGEBRA","Quadratic Formula","x = (-b ± √(b² - 4ac)) / 2a","Roots of a quadratic equation."],
-["ALGEBRA","Binomial Theorem","(x+y)ⁿ = Σ C(n,r)xⁿ⁻ʳyʳ","Expansion of a binomial."],
-["ALGEBRA","De Moivre's Theorem","(cos θ + i sin θ)ⁿ = cos(nθ)+i sin(nθ)","Complex number powers."],
-["ALGEBRA","Vieta's Relations","α+β=-b/a ; αβ=c/a","Polynomial roots and coefficients."],
-["ALGEBRA","Geometric Series","S∞ = a/(1-r)","For |r| < 1."],
-["ALGEBRA","Cauchy-Schwarz","|a·b|² ≤ ||a||² ||b||²","Vector inequality."],
-["ALGEBRA","Matrix Inverse","A⁻¹ = adj(A)/det(A)","When det(A) ≠ 0."],
-["ALGEBRA","Eigenvalue Equation","Av = λv","Eigenvalues and eigenvectors."],
-["CALCULUS","Power Rule","d(xⁿ)/dx = nxⁿ⁻¹","Differentiation."],
-["CALCULUS","Chain Rule","dy/dx = (dy/du)(du/dx)","Composite functions."],
-["CALCULUS","Product Rule","(uv)' = u'v+uv'","Derivative of a product."],
-["CALCULUS","Quotient Rule","(u/v)' = (u'v-uv')/v²","Derivative of a quotient."],
-["CALCULUS","Integration by Parts","∫u dv = uv - ∫v du","Integration technique."],
-["CALCULUS","Taylor Series","f(x)=Σ f⁽ⁿ⁾(a)(x-a)ⁿ/n!","Local series expansion."],
-["CALCULUS","Gradient","∇f = (∂f/∂x,∂f/∂y,∂f/∂z)","Vector of partial derivatives."],
-["CALCULUS","Divergence","∇·F = ∂Fₓ/∂x+∂Fᵧ/∂y+∂F𝓏/∂z","Vector calculus."],
-["CALCULUS","Stokes' Theorem","∮C F·dr = ∬S (∇×F)·n dS","Surface and line integral relation."],
-["STATISTICS","Bayes' Theorem","P(A|B)=P(B|A)P(A)/P(B)","Conditional probability."],
-["STATISTICS","Expected Value","E[X]=ΣxP(x)","Discrete random variables."],
-["STATISTICS","Variance","Var(X)=E[X²]-E[X]²","Statistical dispersion."],
-["STATISTICS","Normal Distribution","f(x)=e⁻⁽ˣ⁻μ⁾²/²σ²/(σ√2π)","Gaussian probability density."],
-["STATISTICS","Binomial Distribution","P(X=k)=C(n,k)pᵏ(1-p)ⁿ⁻ᵏ","Discrete probability."],
-["STATISTICS","Poisson Distribution","P(X=k)=e⁻λ λᵏ/k!","Count model."],
-["STATISTICS","Correlation","ρ=Cov(X,Y)/(σxσy)","Linear association."],
-["STATISTICS","Central Limit Theorem","(X̄-μ)/(σ/√n) → N(0,1)","Asymptotic distribution."],
-["PHYSICS","Newton's Second Law","F = ma","Classical mechanics."],
-["PHYSICS","Einstein Equation","E = mc²","Mass-energy equivalence."],
-["PHYSICS","Gravitation","F = Gm₁m₂/r²","Newtonian gravitation."],
-["PHYSICS","Kinetic Energy","K = ½mv²","Mechanical energy."],
-["PHYSICS","Work-Energy","W = ΔK","Work-energy theorem."],
-["PHYSICS","Coulomb's Law","F = kq₁q₂/r²","Electrostatic force magnitude."],
-["PHYSICS","Ohm's Law","V = IR","Electric circuits."],
-["PHYSICS","Faraday's Law","ε = -dΦB/dt","Electromagnetic induction."],
-["PHYSICS","Ideal Gas Law","PV = nRT","Thermodynamics."],
-["PHYSICS","Schrödinger Equation","iℏ ∂ψ/∂t = Ĥψ","Quantum mechanics."],
-["PHYSICS","Lorentz Factor","γ = 1/√(1-v²/c²)","Special relativity."],
-["PHYSICS","Photon Energy","E = hf","Quantum physics."],
-["LINEAR ALGEBRA","Rank-Nullity","rank(A)+nullity(A)=n","Linear transformations."],
-["LINEAR ALGEBRA","SVD","A=UΣVᵀ","Singular value decomposition."],
-["LINEAR ALGEBRA","Characteristic Polynomial","det(A-λI)=0","Eigenvalue computation."],
-["LINEAR ALGEBRA","Matrix Exponential","eᴬ=Σ Aⁿ/n!","Matrix analysis."],
-["NUMBER THEORY","Euler's Theorem","a^φ(n) ≡ 1 (mod n)","When gcd(a,n)=1."],
-["NUMBER THEORY","Fermat's Theorem","aᵖ⁻¹ ≡ 1 (mod p)","For prime p and p∤a."],
-["NUMBER THEORY","Euler Totient","φ(n)=n∏(1-1/p)","Distinct prime factors."],
-["NUMBER THEORY","Euclidean Algorithm","gcd(a,b)=gcd(b,a mod b)","Greatest common divisor."],
-["STOCK MARKET","Black-Scholes Call","C=SN(d₁)-Ke⁻ʳᵀN(d₂)","European call, no dividends."],
-["STOCK MARKET","Black-Scholes Put","P=Ke⁻ʳᵀN(-d₂)-SN(-d₁)","European put, no dividends."],
-["STOCK MARKET","CAPM","E(Rᵢ)=Rƒ+βᵢ(E(Rₘ)-Rƒ)","Asset pricing model."],
-["STOCK MARKET","Sharpe Ratio","(Rₚ-Rƒ)/σₚ","Risk-adjusted return."],
-["STOCK MARKET","Portfolio Variance","σₚ²=wᵀΣw","Portfolio risk."],
-["STOCK MARKET","CAGR","(EV/BV)^(1/n)-1","Annualized growth."],
-["STOCK MARKET","Log Return","r=ln(Pₜ/Pₜ₋₁)","Continuously compounded return."],
-["COMPUTER SCIENCE","Time Complexity","T(n)=O(f(n))","Asymptotic runtime."],
-["COMPUTER SCIENCE","Master Theorem","T(n)=aT(n/b)+f(n)","Divide-and-conquer recurrences."],
-["COMPUTER SCIENCE","Bayesian Update","P(H|D) ∝ P(D|H)P(H)","Bayesian inference."],
-["COMPUTER SCIENCE","Shannon Entropy","H(X)=-Σp(x)log₂p(x)","Information theory."],
-["COMPUTER SCIENCE","Logistic Function","σ(x)=1/(1+e⁻ˣ)","Logistic regression activation."]
-];
+    // Add a few extra small formula sprites for density
+    const extraTexts = [
+      '∮ B·dl = μ₀I + μ₀ε₀ dΦ_E/dt',
+      '∂ρ/∂t + ∇·(ρv) = 0',
+      '∑_{k=0}^{n} ar^k = a(1-r^{n+1})/(1-r)',
+      'lim_{x→0} (sin x)/x = 1',
+    ];
+    extraTexts.forEach((txt, i) => {
+      const sprite = createFormulaSprite(txt, '#99ddff', 0.45);
+      const angle = (i / extraTexts.length) * Math.PI * 2 + 1.2;
+      const r = 9.5;
+      sprite.position.set(Math.cos(angle) * r, 2 + Math.sin(i) * 3, Math.sin(angle) * r);
+      sprite.userData = {
+        basePos: sprite.position.clone(),
+        speed: 0.001 + Math.random() * 0.002,
+        offset: Math.random() * Math.PI * 2,
+        floatAmp: 0.4,
+        rotateSpeed: 0.0008,
+      };
+      formulaGroup.add(sprite);
+    });
 
-let category="ALL";
+    // --- ADD FLOATING PARTICLES (data stream dots) for pro coder vibe ---
+    const particleCount = 1800;
+    const particlesGeo = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    
+    for (let i = 0; i < particleCount; i++) {
+      // sphere distribution
+      const r = 12 + Math.random() * 18;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta) * 0.6; // flatten vertically
+      const z = r * Math.cos(phi);
+      
+      positions[i*3] = x;
+      positions[i*3+1] = y * 0.8;
+      positions[i*3+2] = z;
+      
+      // colors: cyan, blue, purple hints
+      const color = new THREE.Color().setHSL(0.55 + Math.random() * 0.25, 0.9, 0.5 + Math.random() * 0.3);
+      colors[i*3] = color.r;
+      colors[i*3+1] = color.g;
+      colors[i*3+2] = color.b;
+    }
+    
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    
+    const particlesMat = new THREE.PointsMaterial({
+      size: 0.18,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.7,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    
+    const particles = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particles);
 
-const categories=["ALL",...new Set(data.map(x=>x[0]))];
+    // --- ADD SOME GLOWING LINES (wireframe spheres for pro coder geometry) ---
+    const wireframeSphereGeo = new THREE.SphereGeometry(7, 24, 16);
+    const wireframeSphereMat = new THREE.MeshBasicMaterial({
+      color: 0x004466,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.12,
+    });
+    const wireSphere = new THREE.Mesh(wireframeSphereGeo, wireframeSphereMat);
+    wireSphere.position.set(0, 1, 0);
+    scene.add(wireSphere);
 
-function renderFilters(){
-const box=document.getElementById("filters");
-box.innerHTML="";
-categories.forEach(c=>{
-const b=document.createElement("button");
-b.className="filter "+(category===c?"active":"");
-b.textContent=c;
-b.onclick=()=>{category=c;renderFilters();render()};
-box.appendChild(b);
-});
-}
+    const innerWireSphereGeo = new THREE.SphereGeometry(4, 16, 12);
+    const innerWireSphereMat = new THREE.MeshBasicMaterial({
+      color: 0x00aaff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.08,
+    });
+    const innerWireSphere = new THREE.Mesh(innerWireSphereGeo, innerWireSphereMat);
+    innerWireSphere.position.set(0, 1, 0);
+    scene.add(innerWireSphere);
 
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-let list=data.filter(x=>
-(category==="ALL"||x[0]===category)&&
-x.join(" ").toLowerCase().includes(q)
-);
+    // --- ANIMATION LOOP ---
+    let clock = new THREE.Clock();
 
-if(document.getElementById("sort").value==="az")
-list.sort((a,b)=>a[1].localeCompare(b[1]));
+    function animate() {
+      const delta = clock.getDelta();
+      const elapsedTime = performance.now() * 0.001; // seconds
 
-const grid=document.getElementById("grid");
-grid.innerHTML="";
+      // rotate formula group slowly
+      formulaGroup.rotation.y += 0.0009;
+      formulaGroup.rotation.x = Math.sin(elapsedTime * 0.1) * 0.05;
+      
+      // animate individual sprites (floating and slight rotation)
+      formulaGroup.children.forEach((sprite) => {
+        if (sprite.userData) {
+          const data = sprite.userData;
+          // vertical float
+          sprite.position.y = data.basePos.y + Math.sin(elapsedTime * 0.8 + data.offset) * data.floatAmp;
+          // subtle horizontal drift
+          sprite.position.x = data.basePos.x + Math.cos(elapsedTime * 0.5 + data.offset) * 0.15;
+          sprite.position.z = data.basePos.z + Math.sin(elapsedTime * 0.6 + data.offset * 1.3) * 0.15;
+          
+          // rotation of text sprite (2D rotation)
+          sprite.material.rotation += data.rotateSpeed * delta * 30;
+        }
+      });
+      
+      // rotate wireframe spheres
+      wireSphere.rotation.y += 0.0004;
+      wireSphere.rotation.x += 0.0002;
+      innerWireSphere.rotation.y -= 0.0006;
+      innerWireSphere.rotation.z += 0.0003;
+      
+      // rotate particles very slowly
+      particles.rotation.y += 0.0001;
+      particles.rotation.x += 0.00005;
+      
+      // core pulsing and rotation
+      core.rotation.y += 0.002;
+      core.rotation.x += 0.001;
+      core.scale.setScalar(1 + Math.sin(elapsedTime * 2) * 0.03);
+      
+      glowSphere.scale.setScalar(1 + Math.sin(elapsedTime * 2.5) * 0.1);
+      
+      // move lights for dynamic feel
+      pointLight1.position.x = Math.sin(elapsedTime * 0.3) * 12;
+      pointLight1.position.z = Math.cos(elapsedTime * 0.5) * 12;
+      pointLight2.position.x = Math.cos(elapsedTime * 0.4) * 10;
+      pointLight2.position.z = Math.sin(elapsedTime * 0.6) * 10;
+      
+      // camera subtle drift (very slight)
+      camera.position.x = Math.sin(elapsedTime * 0.1) * 2;
+      camera.position.y = 2 + Math.sin(elapsedTime * 0.2) * 0.5;
+      camera.lookAt(0, 1.5, 0);
+      
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
 
-if(!list.length){
-grid.textContent="No matching formulas.";
-return;
-}
+    animate();
 
-list.forEach(f=>{
-const card=document.createElement("div");
-card.className="formula";
+    // --- RESIZE HANDLER ---
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
 
-const small=document.createElement("small");
-small.textContent=f[0];
-
-const title=document.createElement("h3");
-title.textContent=f[1];
-
-const eq=document.createElement("div");
-eq.className="eq";
-eq.textContent=f[2];
-
-const desc=document.createElement("p");
-desc.textContent=f[3];
-
-const btn=document.createElement("button");
-btn.className="copy";
-btn.textContent="COPY";
-btn.onclick=()=>navigator.clipboard?.writeText(f[2])
-.then(()=>{btn.textContent="COPIED";setTimeout(()=>btn.textContent="COPY",1000)})
-.catch(()=>{btn.textContent="UNAVAILABLE"});
-
-card.append(small,title,eq,desc,btn);
-grid.appendChild(card);
-});
-}
-
-document.getElementById("count").textContent=data.length;
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("sort").addEventListener("change",render);
-renderFilters();
-render();
-
-// Calculator: safe parser, no eval or Function.
-function calculate(){
-try{
-let s=document.getElementById("expression").value.toLowerCase().replace(/\s/g,"");
-if(!s)throw Error("Enter an expression");
-
-const tokens=s.match(/\d*\.?\d+(?:e[+-]?\d+)?|pi|sqrt|sin|cos|tan|log|ln|abs|[()+\-*/%^]/g);
-if(!tokens||tokens.join("")!==s)throw Error("Invalid expression");
-
-let i=0;
-function parseExpression(){
-let v=parseTerm();
-while(tokens[i]==="+"||tokens[i]==="-"){
-let op=tokens[i++];
-let b=parseTerm();
-v=op==="+"?v+b:v-b;
-}
-return v;
-}
-function parseTerm(){
-let v=parsePower();
-while(["*","/","%"].includes(tokens[i])){
-let op=tokens[i++];
-let b=parsePower();
-if(op==="/"&&b===0)throw Error("Division by zero");
-v=op==="*"?v*b:op==="/"?v/b:v%b;
-}
-return v;
-}
-function parsePower(){
-let v=parseUnary();
-if(tokens[i]==="^"){
-i++;
-v=Math.pow(v,parsePower());
-}
-return v;
-}
-function parseUnary(){
-if(tokens[i]==="-"){i++;return -parseUnary()}
-if(tokens[i]==="+"){i++;return parseUnary()}
-return parseAtom();
-}
-function parseAtom(){
-let t=tokens[i++];
-if(t==="("){
-let v=parseExpression();
-if(tokens[i++]!==")")throw Error("Missing )");
-return v;
-}
-if(t==="pi")return Math.PI;
-if(t==="e")return Math.E;
-if(!isNaN(Number(t)))return Number(t);
-const funcs={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,log:Math.log10,ln:Math.log,abs:Math.abs};
-if(funcs[t]){
-if(tokens[i++]!=="(")throw Error("Function needs parentheses");
-let v=parseExpression();
-if(tokens[i++]!==")")throw Error("Missing )");
-return funcs[t](v);
-}
-throw Error("Invalid expression");
-}
-let result=parseExpression();
-if(i!==tokens.length||!Number.isFinite(result))throw Error("Invalid result");
-document.getElementById("calcResult").textContent="RESULT = "+result;
-}catch(e){document.getElementById("calcResult").textContent="ERROR: "+e.message}
-}
-
-// STATISTICS
-function stats(){
-const a=document.getElementById("dataset").value.split(",").map(Number);
-if(!a.length||a.some(x=>!Number.isFinite(x))){
-document.getElementById("statsResult").textContent="Invalid dataset";
-return;
-}
-const s=[...a].sort((x,y)=>x-y);
-const n=a.length;
-const mean=a.reduce((x,y)=>x+y,0)/n;
-const variance=a.reduce((x,y)=>x+(y-mean)**2,0)/n;
-const median=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
-document.getElementById("statsResult").textContent=
-"Mean: "+mean.toFixed(3)+" | Median: "+median+
-" | Variance: "+variance.toFixed(3)+" | SD: "+Math.sqrt(variance).toFixed(3);
-}
-
-// COMPOUND INTEREST
-function interestCalc(){
-let p=Number(document.getElementById("amount").value);
-let r=Number(document.getElementById("interest").value);
-let t=Number(document.getElementById("duration").value);
-if(!(p>0)||r<0||t<0){
-document.getElementById("interestResult").textContent="Enter valid values";
-return;
-}
-let fv=p*Math.pow(1+r/100,t);
-document.getElementById("interestResult").textContent=
-"Future value: "+fv.toFixed(2)+" | Gain: "+(fv-p).toFixed(2);
-}
-
-// QUADRATIC SOLVER
-function quadratic(){
-let a=Number(document.getElementById("a").value);
-let b=Number(document.getElementById("b").value);
-let c=Number(document.getElementById("c").value);
-const out=document.getElementById("quadResult");
-if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(c)){
-out.textContent="Enter all three coefficients.";
-return;
-}
-if(a===0){
-out.textContent=b===0?(c===0?"Infinite solutions":"No solution"):
-"x = "+(-c/b);
-return;
-}
-let d=b*b-4*a*c;
-if(d>=0){
-out.textContent="x₁ = "+((-b+Math.sqrt(d))/(2*a))+
-" | x₂ = "+((-b-Math.sqrt(d))/(2*a));
-}else{
-out.textContent="x₁ = "+(-b/(2*a))+" + "+(Math.sqrt(-d)/(2*a))+"i"+
-" | x₂ = "+(-b/(2*a))+" - "+(Math.sqrt(-d)/(2*a))+"i";
-}
-}
-
-// CLOCK
-function clock(){
-document.getElementById("time").textContent=
-new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
-}
-clock();
-setInterval(clock,1000);
-</script>
+  </script>
 </body>
 </html>
