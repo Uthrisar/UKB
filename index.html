@@ -4,351 +4,1029 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uthri × Zii ❤️</title>
+<title>QUANTUM // MATH LAB</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
-body{
-font-family:'Segoe UI',sans-serif;
-background:radial-gradient(circle at top,#46265d,#100c20 65%);
-color:white;
-min-height:100vh;
-overflow-x:hidden;
-transition:.5s;
+:root {
+ --bg:#050810;
+ --panel:#0b1220;
+ --panel2:#101b2d;
+ --cyan:#00e5ff;
+ --purple:#a855f7;
+ --green:#00ffa3;
+ --text:#dce8f7;
+ --muted:#73849e;
+ --border:#1b3047;
 }
 
-body.light{
-background:linear-gradient(135deg,#ffd6e7,#e5d9ff);
-color:#42243e;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+#universe{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 15% 20%,#06304b55,transparent 35%),
+ radial-gradient(ellipse at 85% 80%,#46115c44,transparent 35%),
+ #050810;
+}
+
+.grid-bg{
+ position:absolute;
+ inset:-50%;
+ background-image:
+ linear-gradient(#00e5ff0b 1px,transparent 1px),
+ linear-gradient(90deg,#00e5ff0b 1px,transparent 1px);
+ background-size:45px 45px;
+ transform:perspective(600px) rotateX(60deg);
+ animation:gridMove 15s linear infinite;
+}
+
+@keyframes gridMove{
+ from{background-position:0 0}
+ to{background-position:0 450px}
+}
+
+.orb{
+ position:absolute;
+ width:300px;height:300px;
+ border-radius:50%;
+ filter:blur(90px);
+ opacity:.15;
+ animation:orb 12s ease-in-out infinite alternate;
+}
+
+.orb.one{background:var(--cyan);top:5%;left:-100px}
+.orb.two{background:var(--purple);bottom:5%;right:-100px;animation-delay:-5s}
+
+@keyframes orb{
+ to{transform:translate(100px,80px) scale(1.3)}
 }
 
 #particles{
-position:fixed;
-inset:0;
-overflow:hidden;
-pointer-events:none;
-z-index:0;
+ position:absolute;
+ inset:0;
 }
 
-.heart{
-position:absolute;
-bottom:-50px;
-animation:floatUp linear infinite;
-opacity:.6;
+.particle{
+ position:absolute;
+ width:2px;height:2px;
+ border-radius:50%;
+ background:var(--cyan);
+ box-shadow:0 0 10px var(--cyan);
+ animation:twinkle 3s infinite alternate;
 }
 
-@keyframes floatUp{
-to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+@keyframes twinkle{
+ to{opacity:.15;transform:scale(3)}
+}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ height:72px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 5%;
+ background:#050810dd;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+
+.logo{
+ font-family:Orbitron,sans-serif;
+ font-size:17px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:var(--cyan);
+ text-shadow:0 0 15px #00e5ff88;
+}
+
+.logo span{color:white}
+
+.header-right{
+ display:flex;
+ gap:15px;
+ align-items:center;
+ font-family:'Space Mono',monospace;
+ font-size:11px;
+ color:var(--green);
+}
+
+.status-dot{
+ width:7px;height:7px;
+ display:inline-block;
+ background:var(--green);
+ border-radius:50%;
+ box-shadow:0 0 10px var(--green);
 }
 
 .container{
-position:relative;
-z-index:1;
-width:min(92%,650px);
-margin:40px auto;
-text-align:center;
+ width:min(1450px,94%);
+ margin:auto;
+ padding:35px 0 60px;
 }
 
-.card{
-background:rgba(255,255,255,.09);
-border:1px solid rgba(255,255,255,.2);
-backdrop-filter:blur(18px);
-border-radius:28px;
-padding:30px 22px;
-box-shadow:0 25px 70px #0006;
-transform-style:preserve-3d;
-transition:transform .2s;
+.hero{
+ min-height:310px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ position:relative;
+ padding:35px 0;
+}
+
+.eyebrow{
+ color:var(--green);
+ font:12px 'Space Mono',monospace;
+ letter-spacing:3px;
+ margin-bottom:20px;
 }
 
 h1{
-font-size:clamp(32px,8vw,55px);
-background:linear-gradient(90deg,#ff91c8,#fff,#c7a3ff);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
-margin:15px 0;
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(32px,6vw,65px);
+ letter-spacing:-2px;
+ line-height:1.2;
+ max-width:850px;
 }
 
-.subtitle{opacity:.8;margin-bottom:22px}
-
-.heart3d{
-font-size:85px;
-display:inline-block;
-filter:drop-shadow(0 15px 15px #ff408b66);
-animation:beat 1.2s infinite;
+h1 .gradient{
+ background:linear-gradient(90deg,var(--cyan),#b18cff,var(--green));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 
-@keyframes beat{
-0%,100%{transform:scale(1) rotateY(0)}
-50%{transform:scale(1.2) rotateY(20deg)}
+.hero p{
+ margin-top:20px;
+ color:var(--muted);
+ max-width:650px;
+ line-height:1.8;
+ font-size:14px;
 }
 
-.clock{
-margin:15px 0;
-font-size:14px;
-opacity:.8;
+.hero-decoration{
+ position:absolute;
+ right:8%;
+ top:40px;
+ width:210px;
+ height:210px;
+ perspective:700px;
+ display:grid;
+ place-items:center;
 }
 
-.buttons{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-margin-top:25px;
+.cube{
+ width:125px;height:125px;
+ position:relative;
+ transform-style:preserve-3d;
+ animation:rotateCube 12s linear infinite;
 }
 
-button{
-border:none;
-border-radius:15px;
-padding:14px 10px;
-font-weight:600;
-font-size:14px;
-cursor:pointer;
-color:white;
-background:linear-gradient(135deg,#f04c9b,#8955e9);
-box-shadow:0 7px 0 #48265f,0 12px 20px #0003;
-transition:.2s;
+.face{
+ position:absolute;
+ width:125px;height:125px;
+ border:2px solid #00e5ff99;
+ background:#00e5ff0a;
+ display:grid;
+ place-items:center;
+ color:var(--cyan);
+ font:15px Orbitron;
+ box-shadow:inset 0 0 25px #00e5ff22,0 0 20px #00e5ff22;
 }
 
-button:hover{
-transform:translateY(-4px) scale(1.03);
-filter:brightness(1.15);
+.front{transform:translateZ(62px)}
+.back{transform:rotateY(180deg) translateZ(62px)}
+.right{transform:rotateY(90deg) translateZ(62px)}
+.left{transform:rotateY(-90deg) translateZ(62px)}
+.top{transform:rotateX(90deg) translateZ(62px)}
+.bottom{transform:rotateX(-90deg) translateZ(62px)}
+
+@keyframes rotateCube{
+ from{transform:rotateX(0) rotateY(0)}
+ to{transform:rotateX(360deg) rotateY(360deg)}
 }
 
-button:active{
-transform:translateY(4px);
-box-shadow:0 2px 0 #48265f;
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin:20px 0 35px;
 }
 
-.output{
-margin-top:25px;
-padding:20px;
-min-height:100px;
-border-radius:18px;
-background:#ffffff12;
-border:1px solid #ffffff22;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:17px;
-line-height:1.6;
+.stat{
+ padding:20px;
+ background:linear-gradient(145deg,#101c2d,#080f1b);
+ border:1px solid var(--border);
+ border-radius:12px;
 }
 
-.meter{
-height:12px;
-background:#ffffff25;
-border-radius:20px;
-margin-top:15px;
-overflow:hidden;
+.stat strong{
+ display:block;
+ font:24px Orbitron;
+ color:var(--cyan);
+ margin-bottom:7px;
 }
 
-.meter div{
-height:100%;
-width:0;
-background:linear-gradient(90deg,#ff65a7,#b77aff);
-transition:1s;
-border-radius:20px;
+.stat span{
+ font:10px 'Space Mono',monospace;
+ color:var(--muted);
+ letter-spacing:1px;
 }
 
-.small{
-font-size:12px;
-opacity:.65;
-margin-top:25px;
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin:30px 0 18px;
 }
 
-@media(max-width:450px){
-.container{margin:20px auto}
-.card{padding:25px 16px}
-.buttons{gap:10px}
-button{font-size:12px;padding:13px 5px}
+.section-title h2{
+ font:17px Orbitron;
+ letter-spacing:1px;
+}
+
+.section-title small{
+ color:var(--green);
+ font:10px 'Space Mono';
+}
+
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.search{
+ flex:1;
+ min-width:200px;
+ background:#0a1422;
+ border:1px solid var(--border);
+ color:white;
+ padding:14px 16px;
+ border-radius:8px;
+ outline:none;
+ font:12px 'Space Mono';
+}
+
+.search:focus{border-color:var(--cyan)}
+
+select{
+ background:#0a1422;
+ border:1px solid var(--border);
+ color:var(--cyan);
+ padding:12px;
+ border-radius:8px;
+ outline:none;
+ font:11px 'Space Mono';
+}
+
+.btn{
+ border:1px solid #00e5ff55;
+ background:#00e5ff10;
+ color:var(--cyan);
+ padding:12px 16px;
+ border-radius:8px;
+ cursor:pointer;
+ font:11px 'Space Mono';
+ transition:.25s;
+}
+
+.btn:hover{
+ background:#00e5ff25;
+ box-shadow:0 0 18px #00e5ff33;
+ transform:translateY(-2px);
+}
+
+.btn.primary{
+ background:linear-gradient(110deg,#006c85,#5730a3);
+ color:white;
+ border:none;
+}
+
+.categories{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
+
+.category{
+ padding:9px 14px;
+ border:1px solid var(--border);
+ background:#0c1523;
+ color:#91a6c2;
+ border-radius:30px;
+ cursor:pointer;
+ font:10px 'Space Mono';
+ transition:.2s;
+}
+
+.category.active,.category:hover{
+ border-color:var(--cyan);
+ color:var(--cyan);
+ background:#00e5ff12;
+}
+
+.formula-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+
+.formula{
+ position:relative;
+ background:linear-gradient(145deg,#101b2b,#09111e);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+ min-height:155px;
+ transition:.3s;
+ overflow:hidden;
+ transform-style:preserve-3d;
+}
+
+.formula:hover{
+ transform:perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-5px);
+ border-color:#00e5ff77;
+ box-shadow:0 15px 30px #0007,0 0 20px #00e5ff0d;
+}
+
+.formula:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ width:3px;height:100%;
+ background:var(--cyan);
+ opacity:.8;
+}
+
+.formula h3{
+ font-size:13px;
+ margin-bottom:13px;
+ color:#b8c8dc;
+}
+
+.equation{
+ font:15px 'Space Mono',monospace;
+ color:var(--green);
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+
+.description{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ margin-top:10px;
+}
+
+.copy{
+ position:absolute;
+ top:12px;right:12px;
+ border:1px solid var(--border);
+ background:#15253a;
+ color:var(--cyan);
+ padding:5px 8px;
+ border-radius:5px;
+ cursor:pointer;
+ font-size:10px;
+}
+
+.copy:hover{background:#17405a}
+
+.tag{
+ display:inline-block;
+ margin-top:12px;
+ color:var(--purple);
+ font:9px 'Space Mono';
+}
+
+.tools{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-top:25px;
+}
+
+.tool{
+ background:linear-gradient(145deg,#111e30,#09111d);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:23px;
+}
+
+.tool h3{
+ font:14px Orbitron;
+ margin-bottom:18px;
+ color:var(--cyan);
+}
+
+.tool input{
+ width:100%;
+ margin:6px 0 12px;
+ padding:12px;
+ background:#050b14;
+ border:1px solid var(--border);
+ color:white;
+ outline:none;
+ border-radius:7px;
+ font:12px 'Space Mono';
+}
+
+.result{
+ padding:15px;
+ margin-top:12px;
+ background:#00ffa30b;
+ border:1px solid #00ffa322;
+ border-radius:8px;
+ color:var(--green);
+ font:13px 'Space Mono';
+ overflow-wrap:anywhere;
+ min-height:45px;
+}
+
+.terminal{
+ margin-top:30px;
+ border:1px solid #1d4050;
+ border-radius:12px;
+ background:#03090e;
+ overflow:hidden;
+ box-shadow:0 10px 40px #0008;
+}
+
+.terminal-top{
+ padding:12px 16px;
+ background:#101b29;
+ display:flex;
+ gap:7px;
+ align-items:center;
+ font:10px 'Space Mono';
+ color:var(--muted);
+}
+
+.dot{width:9px;height:9px;border-radius:50%}
+.red{background:#ff5e6c}
+.yellow{background:#ffc857}
+.green{background:#00ffa3}
+
+.terminal-body{
+ padding:20px;
+ color:var(--green);
+ font:12px/2 'Space Mono';
+ min-height:110px;
+}
+
+.terminal-body span{color:var(--cyan)}
+
+footer{
+ text-align:center;
+ padding:30px 10px;
+ color:var(--muted);
+ font:10px 'Space Mono';
+ border-top:1px solid var(--border);
+ margin-top:40px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:850px){
+ .formula-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-decoration{opacity:.3;right:0}
+}
+
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .formula-grid{grid-template-columns:1fr}
+ .tools{grid-template-columns:1fr}
+ .hero-decoration{display:none}
+ h1{font-size:36px}
+ header{padding:0 4%}
+ .logo{font-size:13px}
+ .header-right{font-size:9px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="particles"></div>
-
-<div class="container">
-<div class="card" id="card">
-
-<div class="heart3d">❤️</div>
-
-<h1>Uthri × Zii</h1>
-<p class="subtitle">A little corner of happiness ✨</p>
-
-<div class="clock" id="clock"></div>
-
-<div class="output" id="output">
-Welcome! Every button has a little surprise waiting for you. 💗
+<div id="universe">
+ <div class="grid-bg"></div>
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+ <div id="particles"></div>
 </div>
 
-<div class="buttons">
-<button onclick="surprise()">🎁 Surprise</button>
-<button onclick="loveMeter()">💗 Love Meter</button>
-<button onclick="sorry()">🥺 100 Sorry</button>
-<button onclick="secret()">🔐 Secret Message</button>
-<button onclick="compliment()">🌸 Compliment</button>
-<button onclick="randomHeart()">💞 Send Hearts</button>
-<button onclick="changeTheme()">🌙 Change Theme</button>
-<button onclick="music()">🎵 Music On/Off</button>
-<button onclick="clearOutput()">🔄 Reset</button>
-<button onclick="celebrate()">🎉 Celebrate</button>
+<header>
+ <div class="logo">QUANTUM <span>// MATH LAB</span></div>
+ <div class="header-right">
+  <span class="status-dot"></span>
+  SYSTEM ONLINE
+  <span id="clock"></span>
+ </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <div class="eyebrow">// PERSONAL RESEARCH ENVIRONMENT v1.0</div>
+ <h1>THINK IN <span class="gradient">EQUATIONS.</span><br>BUILD THE FUTURE.</h1>
+ <p>
+  A personal knowledge engine for advanced mathematics,
+  theoretical physics, computational science and quantitative finance.
+  Explore. Calculate. Understand.
+ </p>
+
+ <div class="hero-decoration">
+  <div class="cube">
+   <div class="face front">∑ x²</div>
+   <div class="face back">∫ f(x)</div>
+   <div class="face right">E=mc²</div>
+   <div class="face left">λ</div>
+   <div class="face top">π</div>
+   <div class="face bottom">Δ</div>
+  </div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat"><strong id="total">0</strong><span>FORMULAS</span></div>
+ <div class="stat"><strong>07</strong><span>DOMAINS</span></div>
+ <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
+ <div class="stat"><strong>24/7</strong><span>KNOWLEDGE ACCESS</span></div>
+</section>
+
+<div class="section-title">
+ <h2>01 / FORMULA DATABASE</h2>
+ <small>SEARCH • EXPLORE • COPY</small>
 </div>
 
-<div class="meter"><div id="bar"></div></div>
+<div class="toolbar">
+ <input class="search" id="search" placeholder="Search: derivative, Bayes, Black-Scholes...">
+ <select id="sort">
+  <option value="default">Default order</option>
+  <option value="az">A - Z</option>
+ </select>
+ <button class="btn" onclick="randomFormula()">⚡ RANDOM</button>
+</div>
 
-<p class="small">Made with love · Uthri × Zii ❤️</p>
+<div class="categories" id="categories"></div>
+<div class="formula-grid" id="formulaGrid"></div>
+
+<div class="section-title">
+ <h2>02 / COMPUTATIONAL TOOLS</h2>
+ <small>LIVE CALCULATION ENGINE</small>
+</div>
+
+<div class="tools">
+
+ <div class="tool">
+  <h3>∑ SCIENTIFIC CALCULATOR</h3>
+  <input id="expression" placeholder="Example: (25*4)+sqrt(144)">
+  <button class="btn primary" onclick="calculate()">EXECUTE</button>
+  <div class="result" id="calcResult">Awaiting input...</div>
+  <p class="description">Supports +, -, *, /, %, powers (^), sqrt(), sin(), cos(), tan(), log(), ln(), abs(), pi and e.</p>
+ </div>
+
+ <div class="tool">
+  <h3>📈 COMPOUND INTEREST</h3>
+  <input id="principal" type="number" placeholder="Principal amount (₹)">
+  <input id="rate" type="number" placeholder="Annual interest rate (%)">
+  <input id="years" type="number" placeholder="Time (years)">
+  <button class="btn primary" onclick="compound()">CALCULATE</button>
+  <div class="result" id="compoundResult">Awaiting input...</div>
+ </div>
+
+ <div class="tool">
+  <h3>∫ DERIVATIVE ENGINE</h3>
+  <input id="poly" placeholder="Polynomial: 3x^3+2x^2+5x+7">
+  <button class="btn primary" onclick="differentiate()">DIFFERENTIATE</button>
+  <div class="result" id="derivativeResult">Enter a polynomial.</div>
+  <p class="description">Term-by-term differentiation for polynomial expressions in x.</p>
+ </div>
+
+ <div class="tool">
+  <h3>σ STATISTICAL ANALYSIS</h3>
+  <input id="data" placeholder="Data: 10,20,30,40,50">
+  <button class="btn primary" onclick="statistics()">ANALYZE DATA</button>
+  <div class="result" id="statsResult">Awaiting dataset...</div>
+ </div>
 
 </div>
+
+<div class="section-title">
+ <h2>03 / TERMINAL</h2>
+ <small>LIVE SYSTEM OUTPUT</small>
 </div>
+
+<div class="terminal">
+ <div class="terminal-top">
+  <span class="dot red"></span>
+  <span class="dot yellow"></span>
+  <span class="dot green"></span>
+  &nbsp; quantum@mathlab: ~
+ </div>
+ <div class="terminal-body" id="terminal">
+  <span>root@quantum</span>:~$ initializing mathematical environment...<br>
+  <span>[OK]</span> Formula database loaded.<br>
+  <span>[OK]</span> Computational tools ready.<br>
+  <span>[OK]</span> Welcome, researcher.
+ </div>
+</div>
+
+<footer>
+ QUANTUM // MATH LAB &nbsp; | &nbsp; ENGINEERED FOR CURIOUS MINDS<br>
+ MATHEMATICS IS THE LANGUAGE OF THE UNIVERSE.
+</footer>
+
+</main>
 
 <script>
-const output=document.getElementById("output");
-let audioContext=null;
-let musicOn=false;
 
-const messages=[
-"You make ordinary moments feel special. ❤️",
-"Some people are simply unforgettable. 💗",
-"Your smile deserves its own sunshine. ☀️",
-"Life is a little sweeter with you around. 🌸",
-"Sending you a pocket full of happiness. 💌",
-"Never stop being your wonderful self. ✨"
+// FORMULA DATABASE
+
+const formulas = [
+
+["ALGEBRA","Quadratic Formula","x = (-b ± √(b² - 4ac)) / 2a","Roots of ax² + bx + c = 0."],
+["ALGEBRA","Vieta's Relations","α + β = -b/a ; αβ = c/a","Relations between polynomial roots and coefficients."],
+["ALGEBRA","Binomial Theorem","(x+y)^n = Σ C(n,r)x^(n-r)y^r","Expansion of a binomial."],
+["ALGEBRA","Geometric Series","Sₙ = a(1-rⁿ)/(1-r)","Finite geometric progression, r ≠ 1."],
+["ALGEBRA","Infinite Geometric Series","S∞ = a/(1-r)","Converges when |r| < 1."],
+["ALGEBRA","Complex Modulus","|z| = √(a²+b²)","For z = a + ib."],
+["ALGEBRA","De Moivre's Theorem","(cosθ+i sinθ)^n = cos(nθ)+i sin(nθ)","Complex number powers."],
+["ALGEBRA","Logarithm Product","logₐ(xy)=logₐx+logₐy","Product rule."],
+["ALGEBRA","Matrix Determinant 2×2","det(A)=ad-bc","For A = [[a,b],[c,d]]."],
+["ALGEBRA","Matrix Inverse 2×2","A⁻¹ = (1/(ad-bc)) [[d,-b],[-c,a]]","For nonzero determinant."],
+["ALGEBRA","Cauchy-Schwarz","|a·b|² ≤ ||a||²||b||²","Fundamental vector inequality."],
+["ALGEBRA","AM-GM Inequality","(a+b)/2 ≥ √(ab)","For nonnegative a,b."],
+
+["CALCULUS","Derivative Power Rule","d(xⁿ)/dx = nxⁿ⁻¹","Basic differentiation."],
+["CALCULUS","Product Rule","(uv)' = u'v + uv'","Derivative of a product."],
+["CALCULUS","Quotient Rule","(u/v)' = (u'v-uv')/v²","Derivative of a quotient."],
+["CALCULUS","Chain Rule","dy/dx = (dy/du)(du/dx)","Composite functions."],
+["CALCULUS","Exponential Derivative","d(eˣ)/dx = eˣ","Natural exponential."],
+["CALCULUS","Logarithmic Derivative","d(ln x)/dx = 1/x","For x > 0."],
+["CALCULUS","Trigonometric Derivative","d(sin x)/dx = cos x","Basic trigonometric derivative."],
+["CALCULUS","Integration Power Rule","∫xⁿdx = xⁿ⁺¹/(n+1)+C","For n ≠ -1."],
+["CALCULUS","Integration by Parts","∫u dv = uv - ∫v du","Integration technique."],
+["CALCULUS","Substitution","∫f(g(x))g'(x)dx = ∫f(u)du","Change of variables."],
+["CALCULUS","Fundamental Theorem","d/dx ∫ₐˣ f(t)dt = f(x)","Connects differentiation and integration."],
+["CALCULUS","Taylor Series","f(x)=Σ f⁽ⁿ⁾(a)(x-a)ⁿ/n!","Local power series representation."],
+["CALCULUS","Maclaurin Series","eˣ = Σ xⁿ/n!","Expansion around zero."],
+["CALCULUS","Gradient","∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)","Vector of partial derivatives."],
+["CALCULUS","Divergence","∇·F = ∂Fₓ/∂x+∂Fᵧ/∂y+∂F𝓏/∂z","Scalar field from a vector field."],
+["CALCULUS","Curl","∇×F","Measures local rotational tendency."],
+["CALCULUS","L'Hôpital's Rule","lim f/g = lim f'/g'","For suitable indeterminate forms."],
+
+["STATISTICS","Bayes' Theorem","P(A|B)=P(B|A)P(A)/P(B)","Conditional probability."],
+["STATISTICS","Expected Value","E[X]=ΣxᵢP(xᵢ)","Discrete random variable."],
+["STATISTICS","Variance","Var(X)=E[X²]-(E[X])²","Spread around the mean."],
+["STATISTICS","Standard Deviation","σ = √Var(X)","Square root of variance."],
+["STATISTICS","Normal Distribution","f(x)=e^(-(x-μ)²/2σ²)/(σ√2π)","Probability density function."],
+["STATISTICS","Binomial Distribution","P(X=k)=C(n,k)pᵏ(1-p)ⁿ⁻ᵏ","Number of successes in n trials."],
+["STATISTICS","Poisson Distribution","P(X=k)=e⁻λ λᵏ/k!","Count data model."],
+["STATISTICS","Covariance","Cov(X,Y)=E[(X-μx)(Y-μy)]","Joint variation."],
+["STATISTICS","Correlation","ρ=Cov(X,Y)/(σxσy)","Standardized covariance."],
+["STATISTICS","Z-Score","z=(x-μ)/σ","Standardized observation."],
+["STATISTICS","Central Limit Theorem","(X̄-μ)/(σ/√n) → N(0,1)","Under standard regularity conditions."],
+["STATISTICS","Linear Regression","ŷ = β₀ + β₁x","Simple linear prediction."],
+["STATISTICS","Bayesian Posterior","P(θ|D) ∝ P(D|θ)P(θ)","Prior times likelihood."],
+["STATISTICS","Standard Error","SE = s/√n","Standard error of the sample mean."],
+["STATISTICS","Chi-Square","χ²=Σ(O-E)²/E","Goodness-of-fit and independence tests."],
+
+["PHYSICS","Newton's Second Law","F = ma","Force equals mass times acceleration."],
+["PHYSICS","Work-Energy Theorem","W_net = ΔK","Net work changes kinetic energy."],
+["PHYSICS","Kinetic Energy","K = ½mv²","Translational kinetic energy."],
+["PHYSICS","Gravitational Potential","U = -GMm/r","Newtonian gravitational potential energy."],
+["PHYSICS","Universal Gravitation","F = Gm₁m₂/r²","Newton's law of gravitation."],
+["PHYSICS","Momentum","p = mv","Linear momentum."],
+["PHYSICS","Impulse","J = Δp = FΔt","For constant force."],
+["PHYSICS","Einstein Mass-Energy","E = mc²","Mass-energy equivalence."],
+["PHYSICS","Coulomb's Law","F = kq₁q₂/r²","Electrostatic force magnitude."],
+["PHYSICS","Electric Field","E = F/q","Force per unit test charge."],
+["PHYSICS","Ohm's Law","V = IR","Voltage, current and resistance."],
+["PHYSICS","Magnetic Force","F = qvB sinθ","Magnitude for a moving charge."],
+["PHYSICS","Faraday's Law","ε = -dΦB/dt","Electromagnetic induction."],
+["PHYSICS","Maxwell-Ampere Law","∇×B = μ₀J + μ₀ε₀∂E/∂t","Differential form in vacuum."],
+["PHYSICS","First Law Thermodynamics","ΔU = Q - W","Work W is done by the system."],
+["PHYSICS","Ideal Gas Law","PV = nRT","Equation of state."],
+["PHYSICS","Entropy Change","dS = δQ_rev/T","For reversible heat transfer."],
+["PHYSICS","Wave Equation","∂²y/∂t² = v²∂²y/∂x²","One-dimensional wave equation."],
+["PHYSICS","de Broglie Wavelength","λ = h/p","Matter-wave relation."],
+["PHYSICS","Photon Energy","E = hf","Planck relation."],
+["PHYSICS","Schrödinger Equation","iℏ∂ψ/∂t = Ĥψ","Time-dependent quantum equation."],
+["PHYSICS","Lorentz Factor","γ = 1/√(1-v²/c²)","Special relativity."],
+["PHYSICS","Time Dilation","Δt = γΔt₀","Relativistic time dilation."],
+
+["LINEAR ALGEBRA","Eigenvalue Equation","Av = λv","Eigenvector relation."],
+["LINEAR ALGEBRA","Characteristic Polynomial","det(A-λI)=0","Find eigenvalues."],
+["LINEAR ALGEBRA","Trace","tr(A)=Σaᵢᵢ","Sum of diagonal elements."],
+["LINEAR ALGEBRA","Rank-Nullity","rank(A)+nullity(A)=n","For a linear map with n-dimensional domain."],
+["LINEAR ALGEBRA","Orthogonality","u·v=0","Perpendicular vectors."],
+["LINEAR ALGEBRA","Projection","projᵤ(v)=((v·u)/(u·u))u","Vector projection."],
+["LINEAR ALGEBRA","SVD","A=UΣVᵀ","Singular value decomposition."],
+["LINEAR ALGEBRA","Matrix Exponential","eᴬ=Σ Aⁿ/n!","Matrix exponential."],
+
+["NUMBER THEORY","Euler's Totient","φ(n)=n∏(1-1/p)","Product over distinct prime divisors."],
+["NUMBER THEORY","Euler's Theorem","a^φ(n) ≡ 1 (mod n)","When gcd(a,n)=1."],
+["NUMBER THEORY","Fermat's Little Theorem","a^(p-1) ≡ 1 (mod p)","For prime p not dividing a."],
+["NUMBER THEORY","Chinese Remainder","x ≡ aᵢ (mod mᵢ)","Unique modulo product for pairwise coprime moduli."],
+["NUMBER THEORY","GCD Identity","gcd(a,b)=gcd(b,a mod b)","Euclidean algorithm."],
+
+["STOCK MARKET","Black-Scholes Call","C = SN(d₁)-Ke^(-rT)N(d₂)","European call option, no dividends."],
+["STOCK MARKET","Black-Scholes Put","P = Ke^(-rT)N(-d₂)-SN(-d₁)","European put option, no dividends."],
+["STOCK MARKET","d₁","[ln(S/K)+(r+σ²/2)T]/(σ√T)","Black-Scholes parameter."],
+["STOCK MARKET","d₂","d₁ - σ√T","Black-Scholes parameter."],
+["STOCK MARKET","Call Delta","Δ_call = N(d₁)","Black-Scholes call delta."],
+["STOCK MARKET","Put Delta","Δ_put = N(d₁)-1","Black-Scholes put delta."],
+["STOCK MARKET","Gamma","Γ = φ(d₁)/(Sσ√T)","Black-Scholes gamma."],
+["STOCK MARKET","Vega","V = Sφ(d₁)√T","Sensitivity to volatility per unit change."],
+["STOCK MARKET","Theta Call","Θ = -Sφ(d₁)σ/(2√T)-rKe^(-rT)N(d₂)","Black-Scholes call theta."],
+["STOCK MARKET","CAPM","E(Rᵢ)=Rƒ+βᵢ(E(Rₘ)-Rƒ)","Expected return model."],
+["STOCK MARKET","Sharpe Ratio","(Rₚ-Rƒ)/σₚ","Risk-adjusted excess return."],
+["STOCK MARKET","Portfolio Return","Rₚ=ΣwᵢRᵢ","Weighted portfolio return."],
+["STOCK MARKET","Portfolio Variance","σₚ²=wᵀΣw","Covariance-matrix representation."],
+["STOCK MARKET","Compound Return","FV=PV(1+r)ⁿ","Discrete compounding."],
+["STOCK MARKET","CAGR","(EV/BV)^(1/n)-1","Annualized growth rate."],
+["STOCK MARKET","Log Return","r=ln(Pₜ/Pₜ₋₁)","Continuously compounded return."],
+["STOCK MARKET","Expected Shortfall","ESα = E[L | L ≥ VaRα]","Tail-risk measure under loss convention."]
 ];
 
-function show(text){
-output.textContent=text;
-}
+// DISPLAY ENGINE
 
-function surprise(){
-show("🎁 Surprise! You just unlocked a little happiness. Keep smiling, Zii! ❤️");
-}
+let currentCategory="ALL";
+const grid=document.getElementById("formulaGrid");
 
-function loveMeter(){
-let n=Math.floor(Math.random()*11)+90;
-document.getElementById("bar").style.width=n+"%";
-show("💗 Happiness meter: "+n+"%! Just a playful number, because smiles are priceless.");
-}
+const categoryList=["ALL",...new Set(formulas.map(f=>f[0]))];
 
-let sorryCount=0;
-function sorry(){
-sorryCount++;
-if(sorryCount>100)sorryCount=1;
-show("🥺 Sorry × "+sorryCount+"\n\n".repeat(1)+"SORRY! ❤️");
-}
+document.getElementById("total").textContent=formulas.length;
 
-function secret(){
-show("🔐 Secret message: You deserve all the happiness, peace and beautiful moments in the world. 💜");
-}
-
-function compliment(){
-show(messages[Math.floor(Math.random()*messages.length)]);
-}
-
-function randomHeart(){
-let emojis=["❤️","💗","💖","💕","💘","💞","💝"];
-show(emojis.sort(()=>Math.random()-.5).slice(0,5).join("   ")+"\n\nSending positive vibes! ✨");
-}
-
-function changeTheme(){
-document.body.classList.toggle("light");
-}
-
-function clearOutput(){
-show("Your little corner of happiness is ready again. 💗");
-document.getElementById("bar").style.width="0%";
-}
-
-function celebrate(){
-for(let i=0;i<35;i++){
-let el=document.createElement("div");
-el.textContent=["🎉","💗","✨","🌸","❤️"][Math.floor(Math.random()*5)];
-el.style.position="fixed";
-el.style.left=Math.random()*100+"vw";
-el.style.top="-30px";
-el.style.fontSize="25px";
-el.style.zIndex="10";
-el.style.pointerEvents="none";
-document.body.appendChild(el);
-let y=0;
-let timer=setInterval(()=>{
-y+=5;
-el.style.top=y+"px";
-el.style.transform="rotate("+y*2+"deg)";
-if(y>innerHeight){
-clearInterval(timer);
-el.remove();
-}
-},20);
-}
-show("🎉 A little celebration just for you!");
-}
-
-// Background floating hearts
-function createHeart(){
-const heart=document.createElement("div");
-heart.className="heart";
-heart.textContent=["❤️","💗","💕","✨"][Math.floor(Math.random()*4)];
-heart.style.left=Math.random()*100+"%";
-heart.style.fontSize=(15+Math.random()*25)+"px";
-heart.style.animationDuration=(5+Math.random()*7)+"s";
-document.getElementById("particles").appendChild(heart);
-setTimeout(()=>heart.remove(),12000);
-}
-setInterval(createHeart,450);
-
-// 3D mouse movement
-const card=document.getElementById("card");
-card.addEventListener("mousemove",e=>{
-if(innerWidth<600)return;
-const r=card.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width-.5;
-const y=(e.clientY-r.top)/r.height-.5;
-card.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+function renderCategories(){
+const box=document.getElementById("categories");
+box.innerHTML="";
+categoryList.forEach(c=>{
+let b=document.createElement("button");
+b.className="category "+(c===currentCategory?"active":"");
+b.textContent=c;
+b.onclick=()=>{
+currentCategory=c;
+renderCategories();
+renderFormulas();
+};
+box.appendChild(b);
 });
-card.addEventListener("mouseleave",()=>{
-card.style.transform="perspective(1000px) rotateY(0) rotateX(0)";
-});
+}
 
-// Clock
+function renderFormulas(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=formulas.filter(f=>
+(currentCategory==="ALL"||f[0]===currentCategory)&&
+f.join(" ").toLowerCase().includes(q)
+);
+
+if(document.getElementById("sort").value==="az"){
+list.sort((a,b)=>a[1].localeCompare(b[1]));
+}
+
+grid.innerHTML="";
+
+if(!list.length){
+grid.textContent="No matching formula found.";
+return;
+}
+
+list.forEach(f=>{
+let card=document.createElement("article");
+card.className="formula";
+
+let title=document.createElement("h3");
+title.textContent=f[1];
+
+let equation=document.createElement("div");
+equation.className="equation";
+equation.textContent=f[2];
+
+let desc=document.createElement("div");
+desc.className="description";
+desc.textContent=f[3];
+
+let tag=document.createElement("div");
+tag.className="tag";
+tag.textContent="// "+f[0];
+
+let copy=document.createElement("button");
+copy.className="copy";
+copy.textContent="COPY";
+copy.onclick=()=>copyText(f[1]+" : "+f[2]);
+
+card.append(copy,title,equation,desc,tag);
+grid.appendChild(card);
+});
+}
+
+document.getElementById("search").addEventListener("input",renderFormulas);
+document.getElementById("sort").addEventListener("change",renderFormulas);
+
+function copyText(text){
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>terminal("Copied: "+text));
+}else{
+terminal("Clipboard unavailable in this browser.");
+}
+}
+
+function randomFormula(){
+let f=formulas[Math.floor(Math.random()*formulas.length)];
+currentCategory="ALL";
+document.getElementById("search").value=f[1];
+renderCategories();
+renderFormulas();
+terminal("Random formula selected: "+f[1]);
+}
+
+// TERMINAL
+
+function terminal(msg){
+const t=document.getElementById("terminal");
+let line=document.createElement("div");
+line.innerHTML='<span>root@quantum</span>:~$ ';
+let output=document.createElement("span");
+output.style.color="#00ffa3";
+output.textContent=msg;
+line.appendChild(output);
+t.appendChild(line);
+t.scrollTop=t.scrollHeight;
+}
+
+// SCIENTIFIC CALCULATOR
+
+function calculate(){
+try{
+let expr=document.getElementById("expression").value.toLowerCase().trim();
+
+if(!expr)throw Error("Enter an expression");
+
+if(!/^[0-9+\-*/().,%\s^a-z]+$/.test(expr))throw Error("Invalid characters");
+
+const names=["sqrt","sin","cos","tan","log","ln","abs","floor","ceil","round","pi","e"];
+
+let tokens=expr.match(/[a-z]+/g)||[];
+if(tokens.some(t=>!names.includes(t)))throw Error("Unknown function");
+
+expr=expr.replace(/\^/g,"**");
+expr=expr.replace(/\bpi\b/g,"Math.PI").replace(/\be\b/g,"Math.E");
+
+["sqrt","sin","cos","tan","abs","floor","ceil","round"].forEach(n=>{
+expr=expr.replace(new RegExp("\\b"+n+"\\s*\\(","g"),"Math."+n+"(");
+});
+expr=expr.replace(/\blog\s*\(/g,"Math.log10(");
+expr=expr.replace(/\bln\s*\(/g,"Math.log(");
+
+if(/Math\./.test(expr)&&!/^(?:[\d+\-*/().,%\s]|Math\.)/.test(expr))throw Error("Invalid expression");
+
+let value=Function('"use strict";return ('+expr+')')();
+
+if(typeof value!=="number"||!Number.isFinite(value))throw Error("Undefined result");
+
+document.getElementById("calcResult").textContent="RESULT = "+value;
+terminal("Calculation completed.");
+}catch(e){
+document.getElementById("calcResult").textContent="ERROR: "+e.message;
+}
+}
+
+// COMPOUND INTEREST
+
+function compound(){
+let p=Number(document.getElementById("principal").value);
+let r=Number(document.getElementById("rate").value);
+let n=Number(document.getElementById("years").value);
+
+if(!(p>0)||r<0||n<0){
+document.getElementById("compoundResult").textContent="Enter valid values.";
+return;
+}
+
+let fv=p*Math.pow(1+r/100,n);
+let profit=fv-p;
+
+document.getElementById("compoundResult").textContent=
+"Future Value: ₹"+fv.toFixed(2)+" | Gain: ₹"+profit.toFixed(2);
+
+terminal("Compound interest computed.");
+}
+
+// POLYNOMIAL DIFFERENTIATION
+
+function differentiate(){
+let input=document.getElementById("poly").value.replace(/\s/g,"").toLowerCase();
+let result=document.getElementById("derivativeResult");
+
+try{
+if(!input)throw Error("Enter polynomial");
+
+let terms=input.match(/[+-]?[^+-]+/g);
+let output=[];
+
+for(let term of terms){
+let m=term.match(/^([+-]?)(?:(\d*\.?\d*)\*?)?(x)(?:\^(\d+))?$/);
+
+if(m){
+let sign=m[1]==="-"?-1:1;
+let coeff=m[2]===""||m[2]===undefined?1:Number(m[2]);
+let power=m[4]===undefined?1:Number(m[4]);
+let newCoeff=sign*coeff*power;
+let newPower=power-1;
+
+if(newCoeff!==0){
+let c=newCoeff===1?"":newCoeff===-1?"-":String(newCoeff);
+output.push(c+(newPower===0?"x".replace("x",""): "x"+(newPower===1?"":"^"+newPower)));
+if(newPower===0)output[output.length-1]=String(newCoeff);
+}
+}else if(/^[+-]?\d+(\.\d+)?$/.test(term)){
+continue;
+}else{
+throw Error("Use polynomial terms like 3x^3+2x+5");
+}
+}
+
+result.textContent="f'(x) = "+(output.length?output.join(" + ").replace(/\+ -/g,"- "):"0");
+terminal("Derivative calculated.");
+}catch(e){
+result.textContent="ERROR: "+e.message;
+}
+}
+
+// STATISTICS
+
+function statistics(){
+let a=document.getElementById("data").value.split(",").map(Number);
+
+if(a.length<1||a.some(x=>!Number.isFinite(x))){
+document.getElementById("statsResult").textContent="Enter valid comma-separated numbers.";
+return;
+}
+
+let sorted=[...a].sort((x,y)=>x-y);
+let n=a.length;
+let mean=a.reduce((s,x)=>s+x,0)/n;
+let variance=a.reduce((s,x)=>s+(x-mean)**2,0)/n;
+let median=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;
+
+document.getElementById("statsResult").textContent=
+"n = "+n+" | Mean = "+mean.toFixed(3)+
+" | Median = "+median+
+" | Variance = "+variance.toFixed(3)+
+" | SD = "+Math.sqrt(variance).toFixed(3);
+
+terminal("Statistical analysis complete.");
+}
+
+// CLOCK
+
 function updateClock(){
 document.getElementById("clock").textContent=
-new Date().toLocaleString("en-IN",{
-weekday:"long",hour:"2-digit",minute:"2-digit",second:"2-digit"
-});
+new Date().toLocaleTimeString("en-IN");
 }
 setInterval(updateClock,1000);
 updateClock();
 
-// Browser-generated soft musical tones
-function music(){
-if(!audioContext){
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
+// PARTICLES
+
+const particles=document.getElementById("particles");
+
+for(let i=0;i<90;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.top=Math.random()*100+"%";
+p.style.animationDelay=Math.random()*3+"s";
+p.style.opacity=Math.random();
+particles.appendChild(p);
 }
-if(audioContext.state==="suspended")audioContext.resume();
-musicOn=!musicOn;
-if(!musicOn){
-show("🎵 Music paused.");
-return;
-}
-show("🎵 Playing a little melody...");
-let notes=[523,659,784,659,587,698,784,1046];
-notes.forEach((freq,i)=>{
-let osc=audioContext.createOscillator();
-let gain=audioContext.createGain();
-osc.type="sine";
-osc.frequency.value=freq;
-gain.gain.setValueAtTime(0,audioContext.currentTime+i*.35);
-gain.gain.linearRampToValueAtTime(.07,audioContext.currentTime+i*.35+.04);
-gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+i*.35+.3);
-osc.connect(gain);
-gain.connect(audioContext.destination);
-osc.start(audioContext.currentTime+i*.35);
-osc.stop(audioContext.currentTime+i*.35+.32);
-});
-setTimeout(()=>{musicOn=false;},notes.length*350);
-}
+
+// INITIALIZATION
+
+renderCategories();
+renderFormulas();
+
 </script>
+
 </body>
 </html>
