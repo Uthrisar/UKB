@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Magical Moments ✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>Uthrisar & Jiri ✨ | Our Magical Moments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #07080e;
-            --gold: #e5c158;
-            --gold-soft: rgba(229, 193, 88, 0.25);
-            --text-light: #f4f1ea;
-            --text-muted: #a3a0b2;
-            --glass: rgba(255, 255, 255, 0.04);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --bg-dark: #06070d;
+            --bg-deep: #0c0e1a;
+            --gold: #e8c56b;
+            --gold-glow: rgba(232, 197, 107, 0.35);
+            --rose: #d98a8a;
+            --text-light: #f6f2e9;
+            --text-muted: #b1adc2;
+            --glass: rgba(255, 255, 255, 0.045);
+            --glass-border: rgba(255, 255, 255, 0.12);
         }
 
         * {
@@ -22,19 +24,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-dark);
+            background: radial-gradient(circle at 20% 10%, #15172b 0%, #06070d 55%, #030408 100%);
             color: var(--text-light);
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* Starlight Canvas Background */
-        #starfield {
+        /* Magical Canvas */
+        #magic-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
@@ -46,7 +51,6 @@
             z-index: 1;
         }
 
-        /* Typography */
         h1, h2, h3 {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 600;
@@ -62,39 +66,55 @@
             text-align: center;
             padding: 2rem;
             position: relative;
+            overflow: hidden;
+        }
+
+        .hero-halo {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 197, 107, 0.14) 0%, rgba(232, 197, 107, 0) 70%);
+            filter: blur(30px);
+            animation: breathe 6s ease-in-out infinite;
+            pointer-events: none;
         }
 
         .hero-subtitle {
             font-size: 0.85rem;
-            letter-spacing: 0.4em;
+            letter-spacing: 0.45em;
             text-transform: uppercase;
             color: var(--gold);
             margin-bottom: 1.5rem;
             opacity: 0;
-            animation: fadeUp 1.2s ease forwards 0.3s;
+            animation: fadeUp 1.3s ease forwards 0.2s;
         }
 
         .hero-title {
-            font-size: clamp(3rem, 8vw, 6.5rem);
-            line-height: 1.05;
+            font-size: clamp(3.2rem, 8.5vw, 7rem);
+            line-height: 1.02;
             margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(232, 197, 107, 0.25);
             opacity: 0;
-            animation: fadeUp 1.4s ease forwards 0.6s;
+            animation: fadeUp 1.5s ease forwards 0.5s;
         }
 
         .hero-title span {
             font-style: italic;
             color: var(--gold);
             display: block;
+            background: linear-gradient(120deg, #f7e2a4, #e8c56b, #c79a3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-desc {
-            max-width: 520px;
+            max-width: 560px;
             color: var(--text-muted);
             font-size: 1.05rem;
             margin-bottom: 3rem;
             opacity: 0;
-            animation: fadeUp 1.4s ease forwards 0.9s;
+            animation: fadeUp 1.5s ease forwards 0.9s;
         }
 
         .scroll-indicator {
@@ -105,46 +125,41 @@
             align-items: center;
             gap: 0.75rem;
             color: var(--text-muted);
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
             text-transform: uppercase;
             opacity: 0;
-            animation: fadeUp 1.4s ease forwards 1.5s;
+            animation: fadeUp 1.5s ease forwards 1.4s;
         }
 
         .scroll-line {
             width: 1px;
-            height: 50px;
+            height: 55px;
             background: linear-gradient(to bottom, var(--gold), transparent);
-            animation: pulseLine 2s infinite;
+            animation: pulseLine 2.2s infinite;
         }
 
         /* Moments Section */
         .moments-section {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 4rem 2rem 8rem;
+            padding: 3rem 2rem 8rem;
         }
 
         .moment-card {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 4.5rem;
             align-items: center;
-            margin-bottom: 9rem;
+            margin-bottom: 9.5rem;
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(50px);
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .moment-card.active {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        /* Alternate layout for visual rhythm */
-        .moment-card:nth-child(even) {
-            grid-template-columns: 1fr 1fr;
         }
 
         .moment-card:nth-child(even) .moment-image-wrap {
@@ -155,69 +170,69 @@
             order: 1;
         }
 
-        /* Image Styling */
+        /* Magical Image Frame */
         .moment-image-wrap {
             position: relative;
-            border-radius: 20px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--glass-border);
-            aspect-ratio: 4 / 5;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(232, 197, 107, 0.25), 0 0 35px rgba(232, 197, 107, 0.08);
             background: #111;
-            transition: transform 0.6s ease;
+            transition: transform 0.7s ease, box-shadow 0.7s ease;
         }
 
         .moment-card:hover .moment-image-wrap {
-            transform: scale(1.02);
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 38px 85px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(232, 197, 107, 0.55), 0 0 50px rgba(232, 197, 107, 0.18);
         }
 
         .moment-image-wrap::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(7, 8, 14, 0.65), transparent 45%);
+            background: linear-gradient(to top, rgba(6, 7, 13, 0.6), transparent 40%);
             pointer-events: none;
         }
 
         .moment-image-wrap img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
             display: block;
-            transition: transform 0.8s ease;
+            object-fit: cover;
+            transition: transform 0.9s ease;
         }
 
         .moment-card:hover .moment-image-wrap img {
-            transform: scale(1.06);
+            transform: scale(1.04);
         }
 
         /* Moment Text */
         .moment-text {
-            padding: 1rem 0;
+            padding: 0.5rem 0;
         }
 
         .moment-number {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-style: italic;
             color: var(--gold);
-            letter-spacing: 0.15em;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.8rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
         }
 
         .moment-number::after {
             content: '';
             height: 1px;
-            width: 40px;
-            background: var(--gold-soft);
+            width: 45px;
+            background: linear-gradient(to right, var(--gold), transparent);
         }
 
         .moment-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            line-height: 1.15;
+            font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+            line-height: 1.12;
             margin-bottom: 1.25rem;
             color: var(--text-light);
         }
@@ -225,54 +240,59 @@
         .moment-desc {
             color: var(--text-muted);
             font-size: 1rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.6rem;
         }
 
         .moment-tag {
             display: inline-block;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.15rem;
             border-radius: 50px;
             background: var(--glass);
             border: 1px solid var(--glass-border);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--gold);
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
+            backdrop-filter: blur(6px);
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 4rem 2rem 5rem;
+            padding: 4.5rem 2rem 6rem;
             border-top: 1px solid var(--glass-border);
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
         footer h3 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             margin-bottom: 0.75rem;
+        }
+
+        footer h3 span {
+            color: var(--gold);
+            font-style: italic;
         }
 
         footer p {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         /* Animations */
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulseLine {
             0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
             50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 1; }
         }
 
         /* Responsive */
@@ -284,31 +304,235 @@
                 margin-bottom: 6rem;
             }
 
-            .moment-card:nth-child(even) .moment-image-wrap {
-                order: 0;
-            }
-
+            .moment-card:nth-child(even) .moment-image-wrap,
             .moment-card:nth-child(even) .moment-text {
                 order: 0;
-            }
-
-            .moment-image-wrap {
-                aspect-ratio: 4 / 5;
             }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="starfield"></canvas>
+    <canvas id="magic-canvas"></canvas>
 
     <div class="content-wrapper">
         <!-- Hero -->
         <header class="hero">
+            <div class="hero-halo"></div>
             <p class="hero-subtitle">A Collection of Memories</p>
             <h1 class="hero-title">
-                Our Magical
-                <span>Moments</span>
+                Uthrisar <span>& Jiri</span>
             </h1>
             <p class="hero-desc">
                 Every spark, every smile, and every shared glance — woven into a story written in starlight.
+            </p>
+            <div class="scroll-indicator">
+                <span>Scroll to remember</span>
+                <div class="scroll-line"></div>
+            </div>
+        </header>
+
+        <!-- Moments Section -->
+        <main class="moments-section">
+
+            <!-- Moment 1: Fireworks (Upload 6 -> 1st moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Fireworks night" id="img1">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 01</div>
+                    <h2 class="moment-title">Beneath the Falling Sparks</h2>
+                    <p class="moment-desc">
+                        A burst of amber and gold against the dark sky. Uthrisar remembers the quiet magic of that night, where every spark seemed to linger just a little longer for Jiri.
+                    </p>
+                    <span class="moment-tag">19 Dec • Night of Fireworks</span>
+                </div>
+            </article>
+
+            <!-- Moment 2: Riverside (Upload 5 -> 2nd moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Uthrisar and Jiri by the river" id="img2">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 02</div>
+                    <h2 class="moment-title">By the River & Mountains</h2>
+                    <p class="moment-desc">
+                        Among river stones and distant hills, a playful pull of hands and a shared smile. With Jiri standing close, even the wide mountain air felt like home to Uthrisar.
+                    </p>
+                    <span class="moment-tag">Sunlit Riverside</span>
+                </div>
+            </article>
+
+            <!-- Moment 3: Blue traditional dress (Upload 4 -> 3rd moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Jiri in blue traditional dress" id="img3">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 03</div>
+                    <h2 class="moment-title">A Smile Like Morning Light</h2>
+                    <p class="moment-desc">
+                        Hands folded in grace, dressed in deep blue and gold. Jiri’s bright, unguarded smile in the sunlight is a memory Uthrisar carries like a favourite song.
+                    </p>
+                    <span class="moment-tag">Golden Hour Glow</span>
+                </div>
+            </article>
+
+            <!-- Moment 4: Candid conversation (Upload 3 -> 4th moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Jiri and Uthrisar talking candidly" id="img4">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 04</div>
+                    <h2 class="moment-title">In Mid-Laughter & Talk</h2>
+                    <p class="moment-desc">
+                        A candid moment caught between stories and teasing gestures. The way Jiri speaks and Uthrisar listens — effortless, warm, and completely alive.
+                    </p>
+                    <span class="moment-tag">Unscripted & Real</span>
+                </div>
+            </article>
+
+            <!-- Moment 5: Courtyard Saree (Upload 2 -> 5th moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Jiri in red and green saree" id="img5">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 05</div>
+                    <h2 class="moment-title">Colors of Celebration</h2>
+                    <p class="moment-desc">
+                        In red and green, standing in the courtyard with a heart full of joy. Jiri’s radiant presence turns an ordinary day into a festival worth remembering.
+                    </p>
+                    <span class="moment-tag">Festive Afternoon</span>
+                </div>
+            </article>
+
+            <!-- Moment 6: White Shawl (Upload 1 -> 6th moment) -->
+            <article class="moment-card">
+                <div class="moment-image-wrap">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k=" alt="Jiri in white shawl" id="img6">
+                </div>
+                <div class="moment-text">
+                    <div class="moment-number">Moment 06</div>
+                    <h2 class="moment-title">Wrapped in Soft Silk</h2>
+                    <p class="moment-desc">
+                        Spreading the ivory shawl like wings, eyes down in a shy, happy smile. A gentle moment where Jiri looks effortlessly at peace — and Uthrisar treasures every bit of it.
+                    </p>
+                    <span class="moment-tag">Quiet Joy</span>
+                </div>
+            </article>
+
+        </main>
+
+        <footer>
+            <h3>Uthrisar <span>& Jiri</span></h3>
+            <p>Written in starlight, kept forever.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Magical Starfield Canvas
+        const canvas = document.getElementById('magic-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((window.innerWidth * window.innerHeight) / 8500);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.6 + 0.25,
+                    alpha: Math.random() * 0.8 + 0.1,
+                    speed: Math.random() * 0.018 + 0.004,
+                    gold: Math.random() > 0.35
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * canvas.width * 0.8,
+                y: Math.random() * canvas.height * 0.4,
+                len: Math.random() * 100 + 70,
+                speed: Math.random() * 8 + 6,
+                alpha: 1
+            });
+        }
+
+        function drawCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Twinkling stars
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.1) {
+                    star.speed = -star.speed;
+                }
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                const color = star.gold ? `rgba(232, 197, 107, ${star.alpha})` : `rgba(255, 255, 255, ${star.alpha * 0.75})`;
+                ctx.fillStyle = color;
+                ctx.fill();
+            });
+
+            // Shooting stars
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const s = shootingStars[i];
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - s.len, s.y + s.len * 0.45);
+                ctx.strokeStyle = `rgba(232, 197, 107, ${s.alpha})`;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                s.x += s.speed;
+                s.y -= s.speed * 0.45;
+                s.alpha -= 0.012;
+
+                if (s.alpha <= 0) {
+                    shootingStars.splice(i, 1);
+                }
+            }
+
+            if (Math.random() < 0.008) {
+                spawnShootingStar();
+            }
+
+            requestAnimationFrame(drawCanvas);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initStars();
+        });
+
+        resizeCanvas();
+        initStars();
+        drawCanvas();
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.moment-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
