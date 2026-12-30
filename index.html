@@ -422,6 +422,55 @@
             color: var(--muted);
             font-size: 1rem;
             margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+
+        /* ================= SONG PLAYER STYLES ================= */
+        .song-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .song-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(240, 207, 123, 0.45);
+            background: rgba(240, 207, 123, 0.07);
+            color: var(--gold);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.35s ease;
+        }
+
+        .song-btn:hover {
+            background: rgba(240, 207, 123, 0.16);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .song-btn.playing {
+            background: var(--gold);
+            color: #04050a;
+            box-shadow: 0 0 25px rgba(240, 207, 123, 0.45);
+        }
+
+        .song-btn .icon {
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .song-title {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-style: italic;
         }
 
         .badge {
@@ -618,6 +667,12 @@
                         In this dark night, we watch it flow.<br>
                         You stay close and hold me tight,<br>
                         Making the magic of this night.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="0">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Amber Night</span>
+                    </div>
                     <span class="badge">Night of Fireworks</span>
                 </div>
             </article>
@@ -638,6 +693,12 @@
                     <div class="num">Moment 02</div>
                     <h2>By the River & Mountains</h2>
                     <p>Among river stones and distant hills, a playful pull of hands and a shared smile. With Jiri standing close, even the wide mountain air felt like home to Uthrisar.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="1">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Gentle River Flow</span>
+                    </div>
                     <span class="badge">Sunlit Riverside</span>
                 </div>
             </article>
@@ -658,6 +719,12 @@
                     <div class="num">Moment 03</div>
                     <h2>A Smile Like Morning Light</h2>
                     <p>Hands folded in grace, dressed in deep blue and gold. Jiri’s bright, unguarded smile in the sunlight is a memory Uthrisar carries like a favourite song.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="2">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Morning Sunlight</span>
+                    </div>
                     <span class="badge">Golden Hour Glow</span>
                 </div>
             </article>
@@ -678,6 +745,12 @@
                     <div class="num">Moment 04</div>
                     <h2>In Mid-Laughter & Talk</h2>
                     <p>A candid moment caught between stories and teasing gestures. The way Jiri speaks and Uthrisar listens — effortless, warm, and completely alive.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="3">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Sweet Chatter</span>
+                    </div>
                     <span class="badge">Unscripted & Real</span>
                 </div>
             </article>
@@ -698,6 +771,12 @@
                     <div class="num">Moment 05</div>
                     <h2>Colors of Celebration</h2>
                     <p>In red and green, standing in the courtyard with a heart full of joy. Jiri’s radiant presence turns an ordinary day into a festival worth remembering.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="4">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Festival of Joy</span>
+                    </div>
                     <span class="badge">Festive Afternoon</span>
                 </div>
             </article>
@@ -718,6 +797,12 @@
                     <div class="num">Moment 06</div>
                     <h2>Wrapped in Soft Silk</h2>
                     <p>Spreading the ivory shawl like wings, eyes down in a shy, happy smile. A gentle moment where Jiri looks effortlessly at peace — and Uthrisar treasures every bit of it.</p>
+                    <div class="song-row">
+                        <button class="song-btn" data-song="5">
+                            <span class="icon">▶</span> Play Song
+                        </button>
+                        <span class="song-title">Soft Silk</span>
+                    </div>
                     <span class="badge">Quiet Joy</span>
                 </div>
             </article>
@@ -740,6 +825,27 @@
             <p>Written in starlight, kept forever.</p>
         </footer>
     </div>
+
+    <!-- Hidden Audio Elements (replace src with your own mp3 files if needed) -->
+    <!-- You can also replace the URLs below with direct MP3 links from the internet -->
+    <audio id="song-0" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="song-1" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="song-2" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="song-3" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="song-4" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="song-5" preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
         // ================= PORTAL ENTER =================
@@ -764,6 +870,63 @@
             } else {
                 sealBtn.textContent = 'Tap to Open the Secret';
             }
+        });
+
+        // ================= SONG PLAYER LOGIC =================
+        const songButtons = document.querySelectorAll('.song-btn');
+        const audios = [0, 1, 2, 3, 4, 5].map(i => document.getElementById(`song-${i}`));
+        let currentAudio = null;
+        let currentBtn = null;
+
+        function resetAllButtons() {
+            songButtons.forEach(btn => {
+                btn.classList.remove('playing');
+                const icon = btn.querySelector('.icon');
+                if (icon) icon.textContent = '▶';
+                // Restore original label text safely
+                btn.childNodes[1].textContent = ' Play Song';
+            });
+        }
+
+        songButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const index = parseInt(btn.getAttribute('data-song'), 10);
+                const audio = audios[index];
+
+                // If clicking the same playing song -> pause it
+                if (currentAudio === audio && !audio.paused) {
+                    audio.pause();
+                    resetAllButtons();
+                    currentAudio = null;
+                    currentBtn = null;
+                    return;
+                }
+
+                // Pause any currently playing song
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+                resetAllButtons();
+
+                // Play the new song
+                audio.play().then(() => {
+                    btn.classList.add('playing');
+                    btn.querySelector('.icon').textContent = '❚❚';
+                    btn.childNodes[1].textContent = ' Pause';
+                    currentAudio = audio;
+                    currentBtn = btn;
+                }).catch(err => {
+                    console.warn('Audio playback blocked or failed:', err);
+                });
+
+                // When song ends, reset button
+                audio.onended = () => {
+                    resetAllButtons();
+                    currentAudio = null;
+                    currentBtn = null;
+                };
+            });
         });
 
         // ================= CANVAS PARTICLES =================
