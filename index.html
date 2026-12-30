@@ -648,7 +648,7 @@
         <main class="story-section">
 
             <!-- Moment 1: Fireworks -->
-            <article class="story-card">
+            <article class="story-card" data-audio="0">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image1.jpg" class="pos-fireworks" alt="Fireworks night">
@@ -678,7 +678,7 @@
             </article>
 
             <!-- Moment 2: Riverside -->
-            <article class="story-card">
+            <article class="story-card" data-audio="1">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image2.jpg" class="pos-river" alt="Uthrisar and Jiri by the river">
@@ -704,7 +704,7 @@
             </article>
 
             <!-- Moment 3: Blue traditional dress -->
-            <article class="story-card">
+            <article class="story-card" data-audio="2">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image3.jpg" class="pos-blue" alt="Jiri in blue traditional dress">
@@ -730,7 +730,7 @@
             </article>
 
             <!-- Moment 4: Candid conversation -->
-            <article class="story-card">
+            <article class="story-card" data-audio="3">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image4.jpg" class="pos-talk" alt="Jiri and Uthrisar talking candidly">
@@ -756,7 +756,7 @@
             </article>
 
             <!-- Moment 5: Saree -->
-            <article class="story-card">
+            <article class="story-card" data-audio="4">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image5.jpg" class="pos-saree" alt="Jiri in red and green saree">
@@ -782,7 +782,7 @@
             </article>
 
             <!-- Moment 6: White Shawl -->
-            <article class="story-card">
+            <article class="story-card" data-audio="5">
                 <div class="photo-stage">
                     <div class="photo-frame">
                         <img src="image6.jpg" class="pos-shawl" alt="Jiri in white shawl">
@@ -826,24 +826,24 @@
         </footer>
     </div>
 
-    <!-- Hidden Audio Elements (replace src with your own mp3 files if needed) -->
-    <!-- You can also replace the URLs below with direct MP3 links from the internet -->
-    <audio id="song-0" preload="none">
+    <!-- Hidden Audio Elements -->
+    <!-- Replace src with your own mp3 files or internet links if you want different songs -->
+    <audio id="song-0" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
-    <audio id="song-1" preload="none">
+    <audio id="song-1" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
     </audio>
-    <audio id="song-2" preload="none">
+    <audio id="song-2" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
     </audio>
-    <audio id="song-3" preload="none">
+    <audio id="song-3" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
     </audio>
-    <audio id="song-4" preload="none">
+    <audio id="song-4" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
     </audio>
-    <audio id="song-5" preload="none">
+    <audio id="song-5" preload="auto" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" type="audio/mpeg">
     </audio>
 
@@ -853,7 +853,11 @@
         const enterBtn = document.getElementById('enterBtn');
         const mainStage = document.getElementById('mainStage');
 
+        // This flag ensures audio only tries to autoplay after user interaction
+        let userInteracted = false;
+
         enterBtn.addEventListener('click', () => {
+            userInteracted = true;
             portal.classList.add('hidden');
             mainStage.classList.add('revealed');
             burstParticles(window.innerWidth / 2, window.innerHeight / 2);
@@ -878,55 +882,80 @@
         let currentAudio = null;
         let currentBtn = null;
 
-        function resetAllButtons() {
-            songButtons.forEach(btn => {
+        function updateButtonState(btn, isPlaying) {
+            if (!btn) return;
+            const icon = btn.querySelector('.icon');
+            if (isPlaying) {
+                btn.classList.add('playing');
+                icon.textContent = '❚❚';
+                btn.childNodes[1].textContent = ' Pause';
+            } else {
                 btn.classList.remove('playing');
-                const icon = btn.querySelector('.icon');
-                if (icon) icon.textContent = '▶';
-                // Restore original label text safely
+                icon.textContent = '▶';
                 btn.childNodes[1].textContent = ' Play Song';
+            }
+        }
+
+        function stopCurrentSong(resetTime = true) {
+            if (currentAudio) {
+                currentAudio.pause();
+                if (resetTime) currentAudio.currentTime = 0;
+            }
+            updateButtonState(currentBtn, false);
+            currentAudio = null;
+            currentBtn = null;
+        }
+
+        function playSongByIndex(index, fromClick = false) {
+            const audio = audios[index];
+            const btn = document.querySelector(`.song-btn[data-song="${index}"]`);
+
+            // If already playing this exact song, do nothing (unless user clicked to pause)
+            if (currentAudio === audio && !audio.paused) {
+                if (fromClick) stopCurrentSong();
+                return;
+            }
+
+            stopCurrentSong(true);
+
+            audio.play().then(() => {
+                currentAudio = audio;
+                currentBtn = btn;
+                updateButtonState(btn, true);
+            }).catch(err => {
+                // Autoplay might be blocked if user hasn't interacted yet
+                console.warn('Playback failed or blocked:', err);
             });
         }
 
+        // Manual button clicks
         songButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 const index = parseInt(btn.getAttribute('data-song'), 10);
-                const audio = audios[index];
-
-                // If clicking the same playing song -> pause it
-                if (currentAudio === audio && !audio.paused) {
-                    audio.pause();
-                    resetAllButtons();
-                    currentAudio = null;
-                    currentBtn = null;
-                    return;
-                }
-
-                // Pause any currently playing song
-                if (currentAudio) {
-                    currentAudio.pause();
-                    currentAudio.currentTime = 0;
-                }
-                resetAllButtons();
-
-                // Play the new song
-                audio.play().then(() => {
-                    btn.classList.add('playing');
-                    btn.querySelector('.icon').textContent = '❚❚';
-                    btn.childNodes[1].textContent = ' Pause';
-                    currentAudio = audio;
-                    currentBtn = btn;
-                }).catch(err => {
-                    console.warn('Audio playback blocked or failed:', err);
-                });
-
-                // When song ends, reset button
-                audio.onended = () => {
-                    resetAllButtons();
-                    currentAudio = null;
-                    currentBtn = null;
-                };
+                playSongByIndex(index, true);
             });
+        });
+
+        // ================= AUTO PLAY ON SCROLL =================
+        const audioObserver = new IntersectionObserver((entries) => {
+            if (!userInteracted) return; // Wait until portal button is clicked
+
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = parseInt(entry.target.getAttribute('data-audio'), 10);
+                    if (!isNaN(index)) {
+                        playSongByIndex(index);
+                    }
+                }
+            });
+        }, {
+            // Trigger when the card is roughly in the center of the screen
+            threshold: 0.55,
+            rootMargin: '-10% 0px -10% 0px'
+        });
+
+        document.querySelectorAll('.story-card').forEach(card => {
+            audioObserver.observe(card);
         });
 
         // ================= CANVAS PARTICLES =================
